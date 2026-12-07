@@ -4,7 +4,16 @@
 \chapter{Metodologia}
 \label{chap:methodology}
 
-Este capítulo descreve os procedimentos adotados para alcançar os objetivos específicos definidos na \autoref{sec:objectives}. Cada seção corresponde a um desses objetivos, e a \autoref{fig:architecture} apresenta a visão geral da arquitetura proposta.
+Este capítulo descreve os procedimentos adotados para alcançar os objetivos específicos definidos na \autoref{sec:objectives}. A \autoref{sec:research-characterization} caracteriza a pesquisa e delimita o que a avaliação abrange; as seções seguintes correspondem, cada uma, a um dos objetivos específicos, e a \autoref{fig:architecture} apresenta a visão geral da arquitetura proposta.
+
+\section{Caracterização da pesquisa}
+\label{sec:research-characterization}
+
+Quanto à natureza, esta é uma pesquisa aplicada, de caráter tecnológico, cujo resultado principal é um artefato de \textit{software}. Na classificação dos estilos de pesquisa em computação proposta por \citeonline{wazlawick2014}, o trabalho corresponde à apresentação de um produto, em que se constrói um sistema e se demonstra que ele atende aos requisitos que motivaram sua construção. Esse formato coincide com o paradigma que \citeonline{hevner2004} descrevem como ciclo de construção e avaliação de artefato, no qual o conhecimento é produzido pelo projeto do artefato e pela verificação do seu comportamento diante do problema que o originou.
+
+Dentro desse enquadramento, este trabalho se caracteriza como uma prova de conceito. O objetivo da avaliação é demonstrar a viabilidade técnica da arquitetura proposta, ou seja, verificar se um LLM aberto, executado na infraestrutura da própria instituição e alimentado automaticamente com a descrição da placa, produz código utilizável para atividades de disciplinas introdutórias em tempo compatível com o uso em aula. Para isso, medem-se a proporção de códigos funcionais e o tempo de resposta, com os critérios definidos na \autoref{sec:method-evaluation}. A verificação do comportamento de cada código gerado foi feita pelo autor, pela execução do programa na placa correspondente.
+
+Decorre dessa delimitação o que o trabalho não abrange. Não há aplicação da plataforma com turmas, nem medição do efeito do seu uso sobre a aprendizagem, nem coleta de dados junto a estudantes; por não envolver participantes humanos, a pesquisa também não demandou submissão a comitê de ética. Essa delimitação acompanha a de trabalhos que avaliam LLMs para código embarcado sem estudo com usuários, como \citeonline{englhardt2024} e \citeonline{jabrw2026}, que verificam em bancada os programas gerados. A aplicação com turmas, que exige esse conjunto de procedimentos, é apresentada como trabalho futuro no \autoref{chap:conclusion}.
 
 \section{Requisitos e arquitetura}
 \label{sec:method-architecture}
