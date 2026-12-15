@@ -14,7 +14,7 @@ light frames for content.
 latexmk -pdf -outdir=build main.tex
 ```
 
-The PDF is written to `build/main.pdf`; `apresentacao.pdf` is a copy of it. It also compiles on
+The PDF is written to `build/main.pdf`; `apresentacao.pdf`, at the repository root, is a copy of it. It also compiles on
 Overleaf with pdfLaTeX. Fonts and packages: Fira Sans, Fira Mono, fontawesome5, tcolorbox,
 pgfplots, qrcode, appendixnumberbeamer and abntex2cite (all in a full TeX Live or MacTeX).
 
