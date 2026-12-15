@@ -20,15 +20,16 @@ pgfplots, qrcode, appendixnumberbeamer and abntex2cite (all in a full TeX Live o
 
 ### With speaker notes
 
-```bash
-latexmk -pdf -outdir=build notas.tex
-```
+The notes (cues and the full script) live in the slide files, as a `\roteiro{cues}{script}`
+after each frame. Two ways to present with them:
 
-`notas.tex` builds the same slides with the speaker notes (cues and the full script) on the right
-half of each page. `apresentacao-notas.pdf`, at the repository root, is a copy of `build/notas.pdf`.
-To present, open it in a viewer that sends each half to a different screen, for example
-`pdfpc --notes=right apresentacao-notas.pdf`: the audience sees the slide, the presenter sees the
-notes. The notes live in the slide files, as a `\roteiro{cues}{script}` after each frame.
+- **Google Slides or PowerPoint:** `node build-pptx.js` (needs `pptxgenjs` and `pdftoppm`) turns
+  `build/main.pdf` into `build/apresentacao.pptx`, one image per slide with the notes in the
+  speaker notes. `apresentacao.pptx`, at the repository root, is a copy of it. The slides are
+  images there, so change them in LaTeX and rebuild.
+- **PDF:** `latexmk -pdf -outdir=build notas.tex` puts the notes on the right half of each page,
+  for a viewer that sends each half to a different screen, such as
+  `pdfpc --notes=right build/notas.pdf`.
 
 ## Structure
 
