@@ -1,0 +1,354 @@
+Bibliography database (BibTeX with abntex2cite).
+
+Writing rules for new entries:
+- accented letters in author and organization names use LaTeX commands, for
+  example Guimar{\~a}es, so BibTeX can convert them to uppercase;
+- titles in sentence case; protect acronyms and proper names with braces;
+- page ranges with a single hyphen (462-471), as in the template;
+- events follow NBR 6023:2018: organization holds the event name and
+  conference-number, conference-year and conference-location complete it.
+
+Only cited entries appear in the reference list.
+
+Style options read by abntex2-alf.bst (loaded in config/packages.tex).
+
+@abnt-options{ifce-options,
+  abnt-cite-style = "(Author, YEAR)",
+  abnt-emphasize  = "\textbf",
+  abnt-etal-list  = 0,
+  key             = "aaaa"
+}
+
+@article{fruett2024,
+  author  = {Fruett, Fabiano and Barbosa, Fernanda Pereira and Fraga, Samuel Cardoso Zampolli and Guimar{\~a}es, Pedro Ivo Arag{\~a}o},
+  title   = {Empowering {STEAM} activities with artificial intelligence and open hardware},
+  subtitle = {the {BitDogLab}},
+  journal = {IEEE Transactions on Education},
+  volume  = {67},
+  number  = {3},
+  pages   = {462-471},
+  month   = jun,
+  year    = {2024},
+  note    = {DOI: 10.1109/TE.2024.3377555}
+}
+
+@inproceedings{duarte2024,
+  author       = {Duarte, Gabriel M. and Junior, Kleber R. S. and Oliveira, Lucas S. and Leite, Valter J. S.},
+  title        = {Sistema embarcado para aplicações em disciplinas experimentais},
+  organization = {Congresso Brasileiro de Autom{\'a}tica},
+  conference-number   = {25},
+  conference-year     = {2024},
+  conference-location = {Rio de Janeiro},
+  booktitle    = {Anais {\normalfont[...]}},
+  address      = {Rio de Janeiro},
+  publisher    = {SBA},
+  year         = {2024},
+  note         = {DOI: 10.20906/CBA2024/4231}
+}
+
+@inproceedings{souza2014,
+  author       = {de Souza, Isaac D. T. and Silva, S{\'e}rgio Natan and Teles, Rafael and Fernandes, Marcelo A. C.},
+  title        = {Plataforma de simulação em tempo real para sistemas dinâmicos},
+  organization = {Congresso Brasileiro de Autom{\'a}tica},
+  conference-number   = {20},
+  conference-year     = {2014},
+  conference-location = {Belo Horizonte},
+  booktitle    = {Anais {\normalfont[...]}},
+  address      = {Belo Horizonte},
+  publisher    = {SBA},
+  year         = {2014},
+  pages        = {867-874}
+}
+
+@article{souza2016,
+  author  = {de Souza, Isaac D. T. and Silva, S{\'e}rgio N. and Fernandes, Marcelo A. C.},
+  title   = {Plataforma para simulação em tempo real de sistemas dinâmicos e {\textit{hardware-in-the-loop}} em sistemas embarcados do tipo {PSOC}},
+  journal = {Proceeding Series of the Brazilian Society of Computational and Applied Mathematics},
+  volume  = {4},
+  number  = {1},
+  year    = {2016}
+}
+
+@inproceedings{parreira2021,
+  author       = {Parreira, Paulo Felipe Possa and Silva, Taynan Roger and de Novais, Heitor Augusto and Luz, Eduardo Jos{\'e} da Silva and {R{\^e}go Segundo}, Alan Kardek},
+  title        = {Laboratório virtual de sistemas embarcados},
+  subtitle     = {uma abordagem de ensino remoto usando softwares gratuitos},
+  organization = {Simp{\'o}sio Brasileiro de Automa{\c{c}}{\~a}o Inteligente},
+  conference-number   = {15},
+  conference-year     = {2021},
+  conference-location = {On-line},
+  booktitle    = {Anais {\normalfont[...]}},
+  publisher    = {SBA},
+  year         = {2021},
+  pages        = {1405-1412},
+  note         = {DOI: 10.20906/sbai2021/216514}
+}
+
+@article{vaswani2017,
+  author  = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  title   = {Attention is all you need},
+  journal = {Advances in Neural Information Processing Systems},
+  volume  = {30},
+  pages   = {5998-6008},
+  year    = {2017}
+}
+
+@article{chen2021,
+  author  = {Chen, Mark and Tworek, Jerry and Jun, Heewoo and Yuan, Qiming and others},
+  title   = {Evaluating large language models trained on code},
+  journal = {arXiv},
+  year    = {2021},
+  note    = {arXiv: 2107.03374}
+}
+
+@article{grattafiori2024,
+  author  = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and others},
+  title   = {The {Llama} 3 herd of models},
+  journal = {arXiv},
+  year    = {2024},
+  note    = {arXiv: 2407.21783}
+}
+
+@article{hui2024,
+  author  = {Hui, Binyuan and Yang, Jian and Cui, Zeyu and others},
+  title   = {{Qwen2.5-Coder} technical report},
+  journal = {arXiv},
+  year    = {2024},
+  note    = {arXiv: 2409.12186}
+}
+
+@phdthesis{fielding2000,
+  author  = {Fielding, Roy Thomas},
+  title   = {Architectural styles and the design of network-based software architectures},
+  type    = {Doutorado em Information and Computer Science},
+  school  = {University of California, Irvine},
+  year    = {2000}
+}
+
+% Continuously revised document with no publication date on the cover; the
+% version consulted and the access date identify it, as NBR 6023 allows.
+% A bracketed year cannot be used here: abntex2 puts the year inside the
+% optional argument of \bibitem, and the brackets break the citation label.
+@manual{espressif2026,
+  author  = {{ESPRESSIF SYSTEMS}},
+  title   = {{ESP32} series datasheet},
+  edition = {Version 5.3},
+  year    = {2026},
+  note    = {Disponível em: \url{https://documentation.espressif.com/esp32_datasheet_en.html}. Acesso em: 19 set. 2026}
+}
+
+@manual{arduino2026,
+  author  = {{ARDUINO}},
+  title   = {Mega 2560 Rev3},
+  address = {[S. l.]},
+  year    = {2026},
+  note    = {Disponível em: \url{https://docs.arduino.cc/hardware/mega-2560/}. Acesso em: 14 out. 2026}
+}
+
+@manual{ollama2026,
+  author  = {{OLLAMA}},
+  title   = {Ollama},
+  address = {[S. l.]},
+  year    = {2026},
+  note    = {Disponível em: \url{https://ollama.com}. Acesso em: 19 set. 2026}
+}
+
+% ---------------------------------------------------------------------------
+% Related work: LLM applied to embedded code generation
+% ---------------------------------------------------------------------------
+
+@inproceedings{englhardt2024,
+  author       = {Englhardt, Zachary and Li, Richard and Nissanka, Dilini and Zhang, Zhihan and Narayanswamy, Girish and Breda, Joseph and Liu, Xin and Patel, Shwetak and Iyer, Vikram},
+  title        = {Exploring and characterizing large language models for embedded system development and debugging},
+  organization = {ACM Conference on Human Factors in Computing Systems},
+  conference-year     = {2024},
+  conference-location = {Honolulu},
+  booktitle    = {Extended abstracts {\normalfont[...]}},
+  address      = {New York},
+  publisher    = {ACM},
+  year         = {2024},
+  pages        = {1-9},
+  note         = {Artigo 150. DOI: 10.1145/3613905.3650764}
+}
+
+@article{jabrw2026,
+  author  = {Jabrw, Sardar K. and Sarhan, Qusay I.},
+  title   = {Evaluating large language models for {Arduino} code generation},
+  journal = {ARO: The Scientific Journal of Koya University},
+  volume  = {14},
+  number  = {1},
+  pages   = {75-85},
+  year    = {2026},
+  note    = {DOI: 10.14500/aro.12344}
+}
+
+@article{babiuch2026,
+  author  = {Babiuch, Marek and Smutn{\'y}, Pavel},
+  title   = {Benchmarking large language models for embedded systems programming in microcontroller-driven {IoT} applications},
+  journal = {Future Internet},
+  volume  = {18},
+  number  = {2},
+  year    = {2026},
+  note    = {Artigo 94. DOI: 10.3390/fi18020094}
+}
+
+@inproceedings{wang2025,
+  author       = {Wang, Guoping},
+  title        = {Case studies of {ChatGPT} for embedded systems teaching},
+  organization = {ASEE Annual Conference and Exposition},
+  conference-year     = {2025},
+  conference-location = {Montreal},
+  booktitle    = {Proceedings {\normalfont[...]}},
+  address      = {Montreal},
+  publisher    = {ASEE},
+  year         = {2025},
+  note         = {DOI: 10.18260/1-2--56061}
+}
+
+@article{pham2023,
+  author   = {Pham, Thanh and Nguyen, Binh and Ha, Son and {Nguyen Ngoc}, Thanh},
+  title    = {Digital transformation in engineering education},
+  subtitle = {exploring the potential of {AI}-assisted learning},
+  journal  = {Australasian Journal of Educational Technology},
+  volume   = {39},
+  number   = {5},
+  pages    = {1-19},
+  year     = {2023},
+  note     = {DOI: 10.14742/ajet.8825}
+}
+
+% ---------------------------------------------------------------------------
+% Related work: generative AI in programming education
+% ---------------------------------------------------------------------------
+
+@article{sousa2026,
+  author  = {de Sousa, Jordan Ferreira and Silveira, Francisca Raquel de Vasconcelos},
+  title   = {Mapeamento sistemático sobre o uso de {IAs} generativas no ensino de programação},
+  journal = {Revista Eletr{\^o}nica de Inicia{\c{c}}{\~a}o Cient{\'i}fica em Computa{\c{c}}{\~a}o},
+  volume  = {24},
+  number  = {1},
+  pages   = {198-209},
+  year    = {2026},
+  note    = {DOI: 10.5753/reic.2026.7169}
+}
+
+@inproceedings{silva2024,
+  author       = {da Silva, Teresinha Let{\'i}cia and Vidotto, Kajiana Nuernberg Sartor and Tarouco, Liane Margarida Rockenbach and da Silva, Patr{\'i}cia Fernanda},
+  title        = {Potencialidades do uso de inteligência artificial generativa como apoio ao ensino de programação},
+  organization = {Simp{\'o}sio Brasileiro de Inform{\'a}tica na Educa{\c{c}}{\~a}o},
+  conference-number   = {35},
+  conference-year     = {2024},
+  conference-location = {Rio de Janeiro},
+  booktitle    = {Anais {\normalfont[...]}},
+  address      = {Porto Alegre},
+  publisher    = {SBC},
+  year         = {2024},
+  pages        = {1942-1956},
+  note         = {DOI: 10.5753/sbie.2024.242711}
+}
+
+@inproceedings{silvaf2023,
+  author       = {da Silva, Francisco Jerferson M. and Silva, Erick Correia and Lopes, Kassia Cristina de Sousa and Brito, William M. and Bezerra, Carla and Silva, Marcelo M. and de Menezes, Maria Viviane},
+  title        = {Arduino como ferramenta para ensino de programação em sistemas embarcados},
+  subtitle     = {um relato de experiência},
+  organization = {Workshop de Inform{\'a}tica na Escola},
+  conference-number   = {29},
+  conference-year     = {2023},
+  conference-location = {Passo Fundo},
+  booktitle    = {Anais {\normalfont[...]}},
+  address      = {Porto Alegre},
+  publisher    = {SBC},
+  year         = {2023},
+  pages        = {670-681},
+  note         = {DOI: 10.5753/wie.2023.235249}
+}
+
+% ---------------------------------------------------------------------------
+% Established references used in the theoretical background and methodology
+% ---------------------------------------------------------------------------
+
+@book{wolf2022,
+  author    = {Wolf, Marilyn},
+  title     = {Computers as components},
+  subtitle  = {principles of embedded computing system design},
+  edition   = {5},
+  address   = {Cambridge},
+  publisher = {Morgan Kaufmann},
+  year      = {2022}
+}
+
+@book{papert1980,
+  author    = {Papert, Seymour},
+  title     = {Mindstorms},
+  subtitle  = {children, computers, and powerful ideas},
+  address   = {New York},
+  publisher = {Basic Books},
+  year      = {1980}
+}
+
+@book{kolb1984,
+  author    = {Kolb, David A.},
+  title     = {Experiential learning},
+  subtitle  = {experience as the source of learning and development},
+  address   = {Englewood Cliffs},
+  publisher = {Prentice-Hall},
+  year      = {1984}
+}
+
+@article{brown2020,
+  author  = {Brown, Tom B. and Mann, Benjamin and Ryder, Nick and Subbiah, Melanie and others},
+  title   = {Language models are few-shot learners},
+  journal = {Advances in Neural Information Processing Systems},
+  volume  = {33},
+  pages   = {1877-1901},
+  year    = {2020}
+}
+
+@article{liu2023,
+  author   = {Liu, Pengfei and Yuan, Weizhe and Fu, Jinlan and Jiang, Zhengbao and Hayashi, Hiroaki and Neubig, Graham},
+  title    = {Pre-train, prompt, and predict},
+  subtitle = {a systematic survey of prompting methods in natural language processing},
+  journal  = {ACM Computing Surveys},
+  volume   = {55},
+  number   = {9},
+  pages    = {1-35},
+  year     = {2023}
+}
+
+@book{tanenbaum2011,
+  author    = {Tanenbaum, Andrew S. and Wetherall, David},
+  title     = {Redes de computadores},
+  edition   = {5},
+  address   = {S{\~a}o Paulo},
+  publisher = {Pearson Prentice Hall},
+  year      = {2011}
+}
+
+@book{kurose2013,
+  author    = {Kurose, James F. and Ross, Keith W.},
+  title     = {Redes de computadores e a internet},
+  subtitle  = {uma abordagem top-down},
+  edition   = {6},
+  address   = {S{\~a}o Paulo},
+  publisher = {Pearson},
+  year      = {2013}
+}
+
+@book{wazlawick2014,
+  author    = {Wazlawick, Raul Sidnei},
+  title     = {Metodologia de pesquisa para ciência da computação},
+  edition   = {2},
+  address   = {Rio de Janeiro},
+  publisher = {Elsevier},
+  year      = {2014}
+}
+
+@article{hevner2004,
+  author  = {Hevner, Alan R. and March, Salvatore T. and Park, Jinsoo and Ram, Sudha},
+  title   = {Design science in information systems research},
+  journal = {MIS Quarterly},
+  volume  = {28},
+  number  = {1},
+  pages   = {75-105},
+  year    = {2004}
+}

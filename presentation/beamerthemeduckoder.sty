@@ -1,0 +1,405 @@
+% Beamer theme with the Duckoder visual identity, built on the IFCE
+% presentation template (16:9, IFCE logo, frame numbers).
+%
+% Dark "terminal" frames (title, section dividers, closing) echo the
+% platform's interface; content frames stay light, which reads better on
+% classroom projectors.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeduckoder}[2026/12/07 Duckoder beamer theme]
+
+% ---------------------------------------------------------------------------
+% Packages
+% ---------------------------------------------------------------------------
+\RequirePackage[sfdefault,book,semibold,lining]{FiraSans}
+\RequirePackage[scaled=0.92]{FiraMono}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, fit, arrows.meta, calc, backgrounds}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{pifont}
+\RequirePackage{fontawesome5}
+\RequirePackage{qrcode}
+\RequirePackage{appendixnumberbeamer}
+
+\usefonttheme{professionalfonts}
+
+% Slides read better without hyphenation; lines stay ragged right.
+\AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000\relax\frenchspacing}
+
+% Decimal comma and dot as thousands separator in every plot.
+\pgfkeys{/pgf/number format/.cd, use comma, 1000 sep={.}}
+
+% ---------------------------------------------------------------------------
+% Colors (taken from the Duckoder interface)
+% ---------------------------------------------------------------------------
+\definecolor{duckbg}{HTML}{171A21}      % terminal background
+\definecolor{duckpanel}{HTML}{20242C}   % code block background
+\definecolor{duckline}{HTML}{343A45}    % borders on dark frames
+\definecolor{duckyellow}{HTML}{F5C542}  % brand accent
+\definecolor{duckgreen}{HTML}{86C78F}   % shell prompt
+\definecolor{duckgray}{HTML}{8B929D}    % comments
+\definecolor{duckwhite}{HTML}{E8EAED}   % text on dark frames
+\definecolor{duckorange}{HTML}{F0A04B}  % warnings
+
+\definecolor{paper}{HTML}{FBFAF6}       % light frame background
+\definecolor{card}{HTML}{FFFFFF}
+\definecolor{ink}{HTML}{1F232B}         % body text
+\definecolor{inksoft}{HTML}{5B6270}     % secondary text
+\definecolor{rule}{HTML}{E2E0D8}        % hairlines and card borders
+\definecolor{amber}{HTML}{8A6400}       % yellow that is readable on paper
+\definecolor{highlight}{HTML}{FCEFC4}   % soft yellow fill
+
+% Chart series (validated pair: CVD-safe, direct labels on every chart)
+\definecolor{seriesqwen}{HTML}{E3A008}
+\definecolor{seriesllama}{HTML}{2F6DB5}
+
+% Status (always paired with a check/cross glyph, never color alone)
+\definecolor{good}{HTML}{1E7F45}
+\definecolor{bad}{HTML}{B3261E}
+
+% ---------------------------------------------------------------------------
+% Beamer colors and fonts
+% ---------------------------------------------------------------------------
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=ink, bg=paper}
+\setbeamercolor{structure}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{alerted text}{fg=amber}
+\setbeamercolor{footline}{fg=inksoft}
+\setbeamercolor{bibliography entry author}{fg=ink}
+\setbeamercolor{bibliography entry title}{fg=ink}
+\setbeamercolor{bibliography entry location}{fg=inksoft}
+\setbeamercolor{bibliography entry note}{fg=inksoft}
+
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{frametitle continuation}{}
+\setbeamertemplate{bibliography item}{}
+\setbeamersize{text margin left=0.9cm, text margin right=0.9cm}
+
+% List markers: a small yellow square, like the cursor in the interface.
+\newcommand{\duckbullet}{%
+  \raisebox{0.18ex}{\tikz\fill[duckyellow!85!black] (0,0) rectangle (0.42em,0.42em);}}
+\setbeamertemplate{itemize item}{\duckbullet}
+\setbeamertemplate{itemize subitem}{\textcolor{inksoft}{\ttfamily -}}
+\setbeamertemplate{enumerate item}{\textcolor{amber}{\ttfamily\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.2em}
+
+% ---------------------------------------------------------------------------
+% Section bookkeeping: slug for the breadcrumb and a line for the duck
+% ---------------------------------------------------------------------------
+\gdef\duck@slug{}
+\gdef\duck@quack{}
+\gdef\duck@path{}
+% Fixed breadcrumb path, e.g. \caminho{apendice} for backup frames
+\newcommand{\caminho}[1]{\gdef\duck@path{#1}}
+% \secao[duck line]{slug}{Section title}
+\newcommand{\secao}[3][]{%
+  \gdef\duck@quack{#1}%
+  \gdef\duck@slug{#2}%
+  \section{#3}}
+
+% Two-digit section number, e.g. 03
+\newcommand{\duck@secnum}{\ifnum\value{section}<10 0\fi\arabic{section}}
+
+% ---------------------------------------------------------------------------
+% Frame title: shell breadcrumb above the title, IFCE logo on the right
+% ---------------------------------------------------------------------------
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\dimexpr\textwidth-2.4cm\relax, sep=0pt]{frametitle}
+    \vbox to 1.4cm{%
+      \vfill
+      {\ttfamily\scriptsize
+        \textcolor{good}{aluno@lab}\textcolor{inksoft}{:}%
+        \textcolor{seriesllama}{\raisebox{0.15ex}{\char`\~}%
+          \ifx\duck@path\@empty
+            \ifx\duck@slug\@empty\else/\duck@secnum-\duck@slug\fi
+          \else/\duck@path\fi}%
+        \textcolor{inksoft}{\$}\par}%
+      \vspace{0.08cm}
+      {\usebeamerfont{frametitle}\insertframetitle\par}%
+    }%
+  \end{beamercolorbox}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=north east, inner sep=0pt] at ([xshift=-0.9cm, yshift=-0.5cm]current page.north east)
+      {\includegraphics[height=0.42cm]{logo/ifce-horizontal-preto.png}};
+    \draw[rule, line width=0.6pt]
+      ([xshift=0.9cm, yshift=-1.68cm]current page.north west) --
+      ([xshift=-0.9cm, yshift=-1.68cm]current page.north east);
+  \end{tikzpicture}%
+  \vspace{0.15cm}%
+}
+
+% ---------------------------------------------------------------------------
+% Footline: author on the left, frame number on the right, progress bar
+% ---------------------------------------------------------------------------
+\setbeamertemplate{footline}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \vbox to 0.75cm{\vfil}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south west, inner sep=0pt, font=\ttfamily\tiny, text=inksoft]
+      at ([xshift=0.9cm, yshift=0.32cm]current page.south west)
+      {\textcolor{amber}{duckoder}\enspace\insertshortauthor\enspace$\cdot$\enspace\insertshortinstitute};
+    \node[anchor=south east, inner sep=0pt, font=\ttfamily\scriptsize, text=inksoft]
+      at ([xshift=-0.9cm, yshift=0.3cm]current page.south east)
+      {\insertframenumber\,/\,\inserttotalframenumber};
+    % Progress bar along the bottom edge
+    \fill[rule] (current page.south west) rectangle ([yshift=0.07cm]current page.south east);
+    \pgfmathsetmacro{\duck@progress}{min(1,\insertframenumber/max(1,\inserttotalframenumber))}
+    \fill[duckyellow] (current page.south west) rectangle
+      ($(current page.south west)!\duck@progress!(current page.south east) + (0,0.07cm)$);
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------------------
+% Boxes and inline helpers
+% ---------------------------------------------------------------------------
+% Light card with an optional title
+\newtcolorbox{cartao}[2][]{%
+  enhanced, colback=card, colframe=rule, boxrule=0.6pt, arc=3pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt, halign=flush left,
+  fonttitle=\bfseries\small, coltitle=ink, colbacktitle=card,
+  attach title to upper, after title={\par\vspace{3pt}},
+  title={#2}, #1}
+
+% Card with a yellow accent bar on the left, for the key message of a frame
+\newtcolorbox{destaque}[1][]{%
+  enhanced, colback=highlight, colframe=highlight, boxrule=0pt, arc=2pt,
+  left=9pt, right=8pt, top=5pt, bottom=5pt, halign=flush left,
+  borderline west={3pt}{0pt}{duckyellow!90!black}, #1}
+
+% Dark terminal panel; the optional title shows as a shell command
+\newtcolorbox{terminal}[2][]{%
+  enhanced, colback=duckbg, colframe=duckbg, boxrule=0pt, arc=4pt,
+  coltext=duckwhite, fontupper=\ttfamily\footnotesize,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  title={\ttfamily\scriptsize\textcolor{duckgreen}{aluno@lab}\textcolor{duckgray}{:}%
+    \textcolor{seriesllama!60!white}{\char`\~}\textcolor{duckgray}{\$}\ #2},
+  coltitle=duckwhite, colbacktitle=duckpanel, toptitle=3pt, bottomtitle=3pt,
+  titlerule=0pt, #1}
+
+% Raster cards (use inside tcbraster)
+% \cartaoicone{icon}{text}: icon on top, short centered text
+\newcommand{\cartaoicone}[2]{%
+  \begin{tcolorbox}[enhanced, valign=center, halign=center,
+      colback=card, colframe=rule, boxrule=0.6pt, arc=3pt, left=3pt, right=3pt,
+      top=5pt, bottom=5pt, fontupper=\footnotesize]
+    {\large\color{amber}\faIcon{#1}}\\[3pt]#2
+  \end{tcolorbox}}
+% \cartaopilar{icon}{title}{text}: yellow accent on top
+\newcommand{\cartaopilar}[3]{%
+  \begin{tcolorbox}[enhanced, colback=card, colframe=rule, boxrule=0.6pt, arc=3pt,
+      left=8pt, right=8pt, top=6pt, bottom=6pt, halign=flush left,
+      borderline north={2.5pt}{0pt}{duckyellow!90!black}]
+    {\large\color{amber}\faIcon{#1}}\enspace\textbf{#2}\par\vspace{4pt}
+    \footnotesize #3
+  \end{tcolorbox}}
+% \cartaoetiqueta{tag}{text}: card that starts with a mono tag
+\newcommand{\cartaoetiqueta}[2]{%
+  \begin{tcolorbox}[enhanced, colback=card, colframe=rule, boxrule=0.6pt, arc=3pt,
+      left=7pt, right=7pt, top=4pt, bottom=4pt, halign=flush left, fontupper=\footnotesize]
+    \etiqueta{#1}\enspace #2
+  \end{tcolorbox}}
+
+% Small mono tag, e.g. \etiqueta{RF01}
+\newcommand{\etiqueta}[2][highlight]{%
+  \tikz[baseline=(t.base)]\node[fill=#1, rounded corners=1.5pt, inner xsep=3pt,
+    inner ysep=1.5pt, font=\ttfamily\scriptsize\bfseries, text=ink] (t) {#2};}
+
+% Requirement line: \requisito{RF01}{text}
+\newcommand{\requisito}[2]{\etiqueta{#1}\enspace\parbox[t]{0.8\linewidth}{\raggedright#2}\par\vspace{4pt}}
+
+% Complexity level as three small squares: \nivel{2}
+\newcommand{\nivel}[1]{%
+  \tikz[baseline=-0.6ex]{\foreach \i in {1,2,3}{%
+    \ifnum\i>#1\relax\fill[rule] (\i*0.21,0) rectangle ++(0.16,0.16);%
+    \else\fill[duckyellow!90!black] (\i*0.21,0) rectangle ++(0.16,0.16);\fi}}}
+
+% Screenshot with a thin border: \tela[options]{file}
+\newcommand{\tela}[2][]{%
+  \tikz\node[inner sep=0pt, draw=duckline, line width=0.8pt]{\includegraphics[#1]{#2}};}
+
+% Stat tile with a colored identity bar on the left:
+% \indicador{color}{label}{big number}{detail}
+\newcommand{\indicador}[4]{%
+  \begin{tcolorbox}[enhanced, colback=card, colframe=rule, boxrule=0.6pt, arc=3pt,
+      left=9pt, right=6pt, top=4pt, bottom=4pt, halign=flush left,
+      borderline west={4pt}{0pt}{#1}]
+    {\footnotesize\bfseries #2}\par
+    {\numero{#3}}\par
+    {\scriptsize\color{inksoft}#4}
+  \end{tcolorbox}}
+
+% Failure line: \falha{activity}{what happened}{outcome}
+\newcommand{\falha}[3]{\etiqueta{#1}\enspace\parbox[t]{0.78\linewidth}{\raggedright#2\\
+  \color{inksoft}#3}\par\vspace{5pt}}
+
+% Failed generation as a square: \caso{model color}{activity}{recovered: 1 or 0}
+\newcommand{\caso}[3]{%
+  \begin{tikzpicture}[baseline=0]
+    \ifnum#3=1\relax
+      \node[draw=good, fill=good!12, line width=0.8pt, minimum size=0.72cm, rounded corners=2pt,
+        font=\scriptsize, inner sep=0pt, align=center] (q) {#2\\[-1pt]\textcolor{good}{\ding{51}}};
+    \else
+      \node[draw=rule, fill=card, line width=0.8pt, minimum size=0.72cm, rounded corners=2pt,
+        font=\scriptsize, inner sep=0pt, align=center] (q) {#2\\[-1pt]\textcolor{bad}{\ding{55}}};
+    \fi
+    \fill[#1] ([yshift=-0.08cm]q.south west) rectangle ([yshift=-0.16cm]q.south east);
+  \end{tikzpicture}\hspace{3pt}}
+
+% Check and cross with status color
+\newcommand{\marcasim}{\textcolor{good}{\ding{51}}}
+\newcommand{\marcanao}{\textcolor{bad}{\ding{55}}}
+
+% Muted text for sources and side notes
+\newcommand{\nota}[1]{{\footnotesize\color{inksoft}#1}}
+
+% Big number for stat tiles
+\newcommand{\numero}[2][ink]{{\fontsize{22}{24}\selectfont\bfseries\color{#1}#2}}
+
+% The rubber duck from the interface
+\newcommand{\pato}{{\ttfamily\bfseries\textcolor{duckyellow}{<(o\,)}}}
+
+% Indentation that survives line breaks in hand-typeset code: \recuo{2}
+\newcommand{\recuo}[1]{\hspace*{#1\fontcharwd\font`\ }}
+
+% Code colors for hand-typeset snippets
+\newcommand{\ck}[1]{\textcolor{duckyellow}{#1}}  % keys / keywords
+\newcommand{\cs}[1]{\textcolor{duckgreen}{#1}}   % strings
+\newcommand{\cc}[1]{\textcolor{duckgray}{#1}}    % comments
+
+% ---------------------------------------------------------------------------
+% Dark frames: title, section divider and closing
+% ---------------------------------------------------------------------------
+\newenvironment{framescuro}{%
+  \setbeamercolor{background canvas}{bg=duckbg}%
+  \setbeamercolor{normal text}{fg=duckwhite, bg=duckbg}%
+  \usebeamercolor[fg]{normal text}%
+}{}
+
+% Title frame, drawn entirely with TikZ
+\newcommand{\capa}{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=duckbg}%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      % IFCE logo
+      \node[anchor=north west, inner sep=0pt] at ([xshift=0.9cm, yshift=-0.7cm]current page.north west)
+        {\includegraphics[height=0.75cm]{logo/ifce-horizontal-branco.png}};
+      \node[anchor=north east, inner sep=0pt, align=right, font=\ttfamily\scriptsize, text=duckgray]
+        at ([xshift=-0.9cm, yshift=-0.78cm]current page.north east)
+        {\insertinstitute};
+      % Brand tag, as in the top bar of the interface
+      \node[anchor=north west, fill=duckyellow, text=duckbg, font=\ttfamily\bfseries\small,
+        inner xsep=6pt, inner ysep=4pt] (tag)
+        at ([xshift=0.9cm, yshift=-2.25cm]current page.north west) {duckoder};
+      \node[anchor=west, font=\ttfamily\scriptsize, text=duckgray] at ([xshift=6pt]tag.east)
+        {\# trabalho de conclusão de curso};
+      % Title
+      \node[anchor=north west, inner sep=0pt, text width=12.6cm, align=flush left,
+        font=\fontsize{20}{24}\selectfont\bfseries, text=duckwhite]
+        (title) at ([yshift=-0.45cm]tag.south west) {\inserttitle};
+      \node[anchor=north west, inner sep=0pt, text width=12.6cm, align=flush left,
+        font=\small, text=duckgray] (subtitle) at ([yshift=-0.3cm]title.south west)
+        {\insertsubtitle};
+      % Author and advisor
+      \node[anchor=south west, inner sep=0pt, align=left, font=\normalsize, text=duckwhite]
+        (author) at ([xshift=0.9cm, yshift=1.55cm]current page.south west) {\insertauthor};
+      \node[anchor=north west, inner sep=0pt, align=left, font=\small, text=duckgray]
+        at ([yshift=-0.15cm]author.south west) {\duck@advisor};
+      \node[anchor=south east, inner sep=0pt, font=\ttfamily\scriptsize, text=duckgray]
+        at ([xshift=-0.9cm, yshift=0.75cm]current page.south east) {\insertdate};
+      % Prompt with the duck, on the right
+      \node[anchor=south east, inner sep=0pt, font=\ttfamily\small, align=left]
+        at ([xshift=-0.9cm, yshift=1.55cm]current page.south east)
+        {\pato\ \textcolor{duckwhite}{Quack! Vamos lá.}};
+      % Bottom rule in brand yellow
+      \fill[duckyellow] (current page.south west) rectangle ([yshift=0.07cm]current page.south east);
+    \end{tikzpicture}
+  \end{frame}
+  \endgroup}
+
+\gdef\duck@advisor{}
+\newcommand{\orientador}[1]{\gdef\duck@advisor{#1}}
+
+% Section divider, inserted automatically at every \section
+\AtBeginSection[]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=duckbg}%
+  \begin{frame}[plain, noframenumbering]
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt, font=\ttfamily\small]
+        (cmd) at ([xshift=1.4cm, yshift=-2.4cm]current page.north west)
+        {\textcolor{duckgreen}{aluno@lab}\textcolor{duckgray}{:}\textcolor{seriesllama!60!white}{\char`\~}%
+          \textcolor{duckgray}{\$} \textcolor{duckwhite}{cd \duck@secnum-\duck@slug}};
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{54}{54}\selectfont\ttfamily\bfseries,
+        text=duckyellow] (num) at ([yshift=-0.5cm]cmd.south west) {\duck@secnum};
+      \node[anchor=base west, inner sep=0pt, font=\fontsize{28}{32}\selectfont\bfseries,
+        text=duckwhite] at ([xshift=0.5cm]num.base east) {\insertsectionhead};
+      \ifx\duck@quack\@empty\else
+        \node[anchor=north west, inner sep=0pt, font=\ttfamily\small, align=left]
+          at ([yshift=-0.7cm]num.south west)
+          {\pato\ \textcolor{duckwhite}{\duck@quack}};
+      \fi
+      % Progress through the sections
+      \foreach \s in {1,...,\duck@totalsections} {
+        \ifnum\s>\c@section\relax
+          \fill[duckline] ([xshift={1.4cm+(\s-1)*0.75cm}, yshift=1.2cm]current page.south west)
+            rectangle ++(0.6cm,0.09cm);
+        \else
+          \fill[duckyellow] ([xshift={1.4cm+(\s-1)*0.75cm}, yshift=1.2cm]current page.south west)
+            rectangle ++(0.6cm,0.09cm);
+        \fi
+      }
+    \end{tikzpicture}
+  \end{frame}
+  \endgroup}
+
+\newcommand{\duck@totalsections}{5}
+\newcommand{\totalsecoes}[1]{\renewcommand{\duck@totalsections}{#1}}
+
+% Closing frame: \encerramento{repository address shown}{URL in the QR code}
+\newcommand{\encerramento}[2]{%
+  \begingroup
+  \setbeamercolor{background canvas}{bg=duckbg}%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+      \node[anchor=north west, inner sep=0pt, font=\ttfamily\small]
+        (cmd) at ([xshift=1.4cm, yshift=-2.1cm]current page.north west)
+        {\textcolor{duckgreen}{aluno@lab}\textcolor{duckgray}{:}\textcolor{seriesllama!60!white}{\char`\~}%
+          \textcolor{duckgray}{\$} \textcolor{duckwhite}{exit}};
+      \node[anchor=north west, inner sep=0pt, font=\fontsize{40}{44}\selectfont\bfseries,
+        text=duckwhite] (thanks) at ([yshift=-0.45cm]cmd.south west) {Obrigado!};
+      \node[anchor=north west, inner sep=0pt, font=\ttfamily\small, align=left]
+        (quack) at ([yshift=-0.55cm]thanks.south west) {\pato\ \textcolor{duckwhite}{Quack! Perguntas?}};
+      \node[anchor=north west, inner sep=0pt, font=\small, text=duckwhite, align=left]
+        (who) at ([yshift=-0.9cm]quack.south west) {\insertauthor};
+      \node[anchor=north west, inner sep=0pt, font=\footnotesize, text=duckgray, align=left]
+        at ([yshift=-0.12cm]who.south west) {\duck@advisor};
+      % QR code to the repository on a white tile
+      \node[anchor=east, fill=white, rounded corners=4pt, inner sep=7pt] (qr)
+        at ([xshift=-1.4cm, yshift=0.35cm]current page.east) {\qrcode[height=2.7cm]{#2}};
+      \node[anchor=north, inner sep=0pt, font=\ttfamily\scriptsize, text=duckgray, align=center]
+        at ([yshift=-0.25cm]qr.south) {\faIcon{github}\enspace #1};
+      \fill[duckyellow] (current page.south west) rectangle ([yshift=0.07cm]current page.south east);
+    \end{tikzpicture}
+  \end{frame}
+  \endgroup}
+
+% Table of contents as a directory listing
+\setbeamertemplate{section in toc}{%
+  {\ttfamily\color{duckyellow}\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber/}%
+  \hspace{0.9em}{\color{duckwhite}\inserttocsection}\par\vspace{0.35em}}
+\setbeamertemplate{subsection in toc}{}
+
+\endinput

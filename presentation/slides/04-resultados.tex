@@ -1,0 +1,268 @@
+% Results: the platform running, functional rate, failures, refinement,
+% response time, network and discussion. Numbers come from chapter 4 of the
+% thesis and from avaliacao/geracoes.csv (data/tempos-*.dat).
+
+\secao[Quack! Funcionou?]{resultados}{Resultados}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{A plataforma em uso: pedido e refinamento}
+  \begin{columns}[c]
+    \begin{column}{0.61\textwidth}
+      \tela[width=\linewidth]{conversa-v1}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item Pedido em texto livre; o código usa os pinos do perfil (GPIO 4 e 27) sem que o
+          estudante os informe \nota{(RF02 a RF04)}
+        \item 24,1~s na primeira resposta, dos quais 13,6~s para carregar o modelo
+      \end{itemize}
+      \vspace{0.1cm}
+      \tela[width=\linewidth]{conversa-v2}
+      \vspace{0.05cm}
+      \begin{itemize}
+        \item A versão 2 muda só a constante do pino, em 7,1~s \nota{(RF05)}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{A plataforma em uso: painel da placa}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \tela[width=\linewidth]{painel-pinout}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \footnotesize
+      \begin{itemize}\setlength{\itemsep}{3pt}
+        \item Só os pinos que a versão usa, com o componente de cada um \nota{(RF06)}
+        \item Aviso de que o LED mudou de pino
+        \item Ligação de cada terminal dos componentes
+      \end{itemize}
+      \vspace{0.1cm}
+      \begin{cartao}[colback=duckorange!10, colframe=duckorange!60]{\faIcon{exclamation-triangle}\enspace Limitação observada}
+        \footnotesize
+        O modelo escolheu o GPIO 23, que o perfil atribui ao \textbf{relé}. O painel
+        identifica a nova ligação, mas não alerta conflito com outro componente.
+      \end{cartao}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Taxa de códigos funcionais}
+  \begin{columns}[c]
+    \begin{column}{0.3\textwidth}
+      \indicador{seriesqwen}{Qwen2.5-Coder 7B}{83\%}{na 1.\textsuperscript{a} resposta (25/30)\\
+        \textbf{87\%} após refino (26/30)}
+      \vspace{0.02cm}
+      \indicador{seriesllama}{Llama 3.1 8B}{67\%}{na 1.\textsuperscript{a} resposta (20/30)\\
+        \textbf{77\%} após refino (23/30)}
+    \end{column}
+    \begin{column}{0.66\textwidth}
+      \centering
+      {\footnotesize\bfseries Códigos funcionais por complexidade}\par\vspace{2pt}
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=9.2cm, height=4.5cm,
+            xbar, bar width=8pt,
+            xmin=0, xmax=142, xtick={0,25,50,75,100},
+            xticklabel={\pgfmathprintnumber{\tick}\%},
+            symbolic y coords={alta,media,baixa}, ytick={alta,media,baixa},
+            yticklabels={{Alta\\\color{inksoft}A8 a A10},{Média\\\color{inksoft}A4 a A7},
+              {Baixa\\\color{inksoft}A1 a A3}},
+            yticklabel style={align=right, font=\scriptsize},
+            xticklabel style={font=\scriptsize, text=inksoft},
+            enlarge y limits=0.3,
+            axis line style={draw=none}, tick style={draw=none},
+            xmajorgrids, grid style={rule, line width=0.4pt},
+            clip=false,
+          ]
+          % Light bar: total after refinement; solid bar on top: first answer
+          \addplot[fill=seriesqwen!35, draw=paper, line width=0.6pt, bar shift=4.6pt]
+            coordinates {(100,baixa) (83.3,media) (77.8,alta)};
+          \addplot[fill=seriesqwen, draw=paper, line width=0.6pt, bar shift=4.6pt]
+            coordinates {(100,baixa) (75,media) (77.8,alta)};
+          \addplot[fill=seriesllama!35, draw=paper, line width=0.6pt, bar shift=-4.6pt]
+            coordinates {(100,baixa) (58.3,media) (77.8,alta)};
+          \addplot[fill=seriesllama, draw=paper, line width=0.6pt, bar shift=-4.6pt]
+            coordinates {(100,baixa) (58.3,media) (44.4,alta)};
+          % Direct labels: first-answer count, plus what refinement recovered
+          \begin{scope}[every node/.style={anchor=west, font=\scriptsize, text=ink, inner sep=2pt}]
+            \node at ([yshift=4.6pt]axis cs:100,baixa) {9/9};
+            \node at ([yshift=-4.6pt]axis cs:100,baixa) {9/9};
+            \node at ([yshift=4.6pt]axis cs:83.3,media) {9/12 \textcolor{inksoft}{+1 no refino}};
+            \node at ([yshift=-4.6pt]axis cs:58.3,media) {7/12};
+            \node at ([yshift=4.6pt]axis cs:77.8,alta) {7/9};
+            \node at ([yshift=-4.6pt]axis cs:77.8,alta) {4/9 \textcolor{inksoft}{+3 no refino}};
+          \end{scope}
+        \end{axis}
+      \end{tikzpicture}
+
+      \vspace{-0.05cm}
+      \scriptsize\color{inksoft}
+      \textcolor{seriesqwen}{\rule{7pt}{7pt}}\,Qwen\quad
+      \textcolor{seriesllama}{\rule{7pt}{7pt}}\,Llama\quad
+      forte: 1.\textsuperscript{a} resposta\quad clara: após refino
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Onde os modelos erraram}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      {\small\bfseries\textcolor{seriesqwen}{\rule{7pt}{7pt}}\enspace Qwen2.5-Coder 7B}\par\vspace{6pt}
+      \footnotesize
+      \falha{A7}{Faixas do potenciômetro mal divididas (\texttt{map}, divisão por 333)}{2 gerações;
+        compilam, mas erram os limites}
+      \falha{A9}{Biblioteca fora do perfil (\texttt{ESPAsyncWebServer})}{2 gerações; não compilam}
+      \falha{A6}{\texttt{continue} fora de um laço}{1 geração; corrigida no refinamento}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      {\small\bfseries\textcolor{seriesllama}{\rule{7pt}{7pt}}\enspace Llama 3.1 8B}\par\vspace{6pt}
+      \footnotesize
+      \falha{A6}{Pinos SDA e SCL passados como largura e altura do \textit{display}}{3 gerações;
+        nenhuma recuperada}
+      \falha{A10}{Função inexistente \texttt{WiFi.client} no lugar de um servidor}{3 gerações; 1
+        recuperada}
+      \falha{A5}{Sensor usado sem \texttt{dht.begin()}: leituras \texttt{nan}}{2 gerações;
+        nenhuma recuperada}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.05cm}
+  \begin{destaque}
+    \footnotesize
+    As falhas se repetem no mesmo modelo: lacunas sobre \textbf{bibliotecas específicas}, não
+    acaso, como observam \citeonline{babiuch2026} com 27 modelos.
+  \end{destaque}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Refinamento: o compilador ajuda, a descrição não}
+  \small
+  Das 60 gerações, \textbf{15} falharam na primeira resposta.
+
+  \vspace{0.25cm}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}l@{}}
+    \textbf{Não compilou} (8)\newline\color{inksoft}\footnotesize 4 recuperadas &
+    \caso{seriesqwen}{A6}{1}\caso{seriesllama}{A8}{1}\caso{seriesllama}{A9}{1}%
+    \caso{seriesllama}{A10}{1}\caso{seriesqwen}{A9}{0}\caso{seriesqwen}{A9}{0}%
+    \caso{seriesllama}{A10}{0}\caso{seriesllama}{A10}{0} \\[0.35cm]
+    \textbf{Compilou, mas fez outra coisa} (7)\newline\color{inksoft}\footnotesize 0 recuperadas &
+    \caso{seriesqwen}{A7}{0}\caso{seriesqwen}{A7}{0}\caso{seriesllama}{A5}{0}%
+    \caso{seriesllama}{A5}{0}\caso{seriesllama}{A6}{0}\caso{seriesllama}{A6}{0}%
+    \caso{seriesllama}{A6}{0} \\
+  \end{tabular}
+
+  \vspace{0.1cm}
+  {\scriptsize\color{inksoft}\textcolor{seriesqwen}{\rule{7pt}{3pt}}\,Qwen\quad
+    \textcolor{seriesllama}{\rule{7pt}{3pt}}\,Llama\quad
+    \textcolor{good}{\ding{51}} recuperada em até 2 rodadas\quad
+    \textcolor{bad}{\ding{55}} não recuperada}
+
+  \vspace{0.25cm}
+  \begin{destaque}
+    \footnotesize
+    A mensagem do compilador aponta a linha e a causa; o comportamento errado depende da
+    descrição do estudante, e as correções mexeram em partes sem relação com o defeito.
+    Converge com \citeonline{englhardt2024}: devolver a saída do compilador ao modelo.
+  \end{destaque}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Tempo de resposta}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[
+            width=9cm, height=5.3cm,
+            xmin=0, xmax=620, ymin=0, ymax=30,
+            xlabel={\textit{tokens} gerados na resposta}, ylabel={tempo de resposta (s)},
+            label style={font=\scriptsize, text=inksoft},
+            ticklabel style={font=\scriptsize, text=inksoft},
+            axis line style={draw=rule}, tick style={draw=none},
+            ymajorgrids, grid style={rule, line width=0.4pt},
+            legend style={at={(0.03,0.97)}, anchor=north west, draw=none, fill=paper,
+              font=\scriptsize, row sep=1pt},
+            legend cell align=left,
+          ]
+          \addplot[only marks, mark=*, mark size=2.1pt, color=seriesqwen,
+            mark options={draw=paper, line width=0.4pt}]
+            table[x=tokens, y=seconds, comment chars={\%}] {data/tempos-qwen.dat};
+          \addlegendentry{Qwen2.5-Coder 7B: $\approx$ 21 \textit{tokens}/s}
+          \addplot[only marks, mark=square*, mark size=1.8pt, color=seriesllama,
+            mark options={draw=paper, line width=0.4pt}]
+            table[x=tokens, y=seconds, comment chars={\%}] {data/tempos-llama.dat};
+          \addlegendentry{Llama 3.1 8B: $\approx$ 19,5 \textit{tokens}/s}
+        \end{axis}
+      \end{tikzpicture}
+      {\scriptsize\color{inksoft}Cada ponto é uma das 60 gerações; tempo registrado pela API.}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \indicador{seriesqwen}{Qwen2.5-Coder 7B}{13,9\,s}{média; de 3,4 a 27,8~s}
+      \vspace{0.02cm}
+      \indicador{seriesllama}{Llama 3.1 8B}{12,3\,s}{média; de 5,6 a 26,5~s}
+      \vspace{0.05cm}
+      \scriptsize
+      Cresce com o tamanho do código. Após 30~min sem uso, soma-se o carregamento do modelo
+      (13,6~s no exemplo).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{E a rede?}
+  \centering
+  \begin{tikzpicture}
+    % Inference time to scale: 12 cm = 13.9 s
+    \fill[seriesqwen!35] (0,0) rectangle (12,0.55);
+    \node[font=\footnotesize, text=ink] at (6,0.275) {inferência do modelo: 13,9~s em média};
+    \fill[ink] (0,0) rectangle (0.03,0.55);
+    \draw[ink, line width=0.6pt] (0.015,0.55) -- (0.015,1.05) -- (0.5,1.05);
+    \node[anchor=west, font=\footnotesize] at (0.5,1.05)
+      {\textbf{4 a 10 ms}: HTTP entre navegador, API e Ollama, mais a gravação da conversa};
+    \draw[rule, line width=0.6pt] (0,-0.15) -- (12,-0.15);
+    \foreach \x/\t in {0/0, 4.317/5, 8.633/10, 12/{13,9}} {
+      \draw[rule, line width=0.6pt] (\x,-0.1) -- (\x,-0.2);
+      \node[font=\scriptsize, text=inksoft, below] at (\x,-0.2) {\t~s};
+    }
+  \end{tikzpicture}
+
+  \vspace{0.25cm}
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.3cm]
+    \indicador{duckyellow!90!black}{Resposta}{$\leq$ 4,4\,kB}{o maior JSON devolvido pela API}
+    \indicador{duckyellow!90!black}{Comunicação}{0 falhas}{entre navegador, API e Ollama na avaliação}
+    \indicador{duckyellow!90!black}{Fila}{1 por vez}{o Ollama atende um pedido de cada vez}
+  \end{tcbraster}
+
+  \vspace{0.12cm}
+  \raggedright
+  \footnotesize
+  \textbf{O gargalo é o modelo, não a rede.} \nota{\scriptsize O navegador rodou no próprio
+    servidor, então o meio físico não entra na medida; a 100~Mbit/s, 4,4~kB levam cerca de
+    0,35~ms.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Discussão}
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.3cm]
+    \cartaopilar{check-circle}{Viável no servidor local}{Complexidade baixa: tudo funcionou.
+      Qwen2.5-Coder: 83\% na 1.\textsuperscript{a} resposta. \citeonline{fruett2024} medem a
+      percepção (64\% citaram a facilidade), não a taxa de código funcional.}
+    \cartaopilar{book}{Falhas nas bibliotecas}{\textit{Display} e servidores \textit{web}
+      concentram os erros, como em \citeonline{babiuch2026}: limite dos modelos, não da
+      plataforma.}
+    \cartaopilar{redo}{Refino com o compilador}{Erros de compilação foram em parte corrigidos;
+      de lógica, não. Compilar na plataforma devolveria os erros ao modelo sem depender do
+      estudante.}
+  \end{tcbraster}
+
+  \vspace{0.2cm}
+  \nota{\scriptsize Frente a \citeonline{duarte2024}, \citeonline{souza2014} e
+    \citeonline{parreira2021}, a contribuição é complementar: atua na escrita do código, para
+    qualquer placa com perfil.}
+\end{frame}

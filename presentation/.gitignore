@@ -1,0 +1,14 @@
+build/
+# LaTeX outputs when compiling in place (without -outdir=build)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+main.pdf

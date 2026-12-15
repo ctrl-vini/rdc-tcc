@@ -1,0 +1,50 @@
+% Slides for the thesis defense (TCC), based on the IFCE presentation template.
+% Build: latexmk -pdf -outdir=build main.tex  (also compiles on Overleaf with pdfLaTeX)
+
+\documentclass[xcolor=table, aspectratio=169, 11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[english, brazilian]{babel}
+% Plain double quotes in the JSON snippets (brazilian makes " a shorthand)
+\AtBeginDocument{\shorthandoff{"}}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% Theme: Duckoder identity on top of the IFCE template (beamerthemeduckoder.sty)
+\usetheme{duckoder}
+
+% Author-date citations (ABNT), same database and options as the thesis
+\usepackage[alf]{abntex2cite}
+\AtBeginDocument{\citeoption{ifce-options}}
+\def\UrlLeft{}
+\def\UrlRight{}
+\hypersetup{hidelinks}
+
+% ---------------------------------------------------------------------------
+% Title data
+% ---------------------------------------------------------------------------
+\title{Plataforma web com LLM local para apoio à programação de sistemas embarcados didáticos}
+\subtitle{Duckoder: geração de código para placas didáticas em um servidor da rede local}
+\author[José Vinícius A. de Oliveira]{José Vinícius Alves de Oliveira}
+\orientador{Orientador: Prof. Dr. Herleson Paiva Pontes}
+\institute[IFCE \textit{Campus} Jaguaribe]{%
+  Tecnologia em Redes de Computadores\\
+  IFCE \textit{Campus} Jaguaribe}
+\date{Jaguaribe, 14 de dezembro de 2026}
+
+\totalsecoes{5}
+
+\begin{document}
+
+\input{slides/00-abertura}
+\input{slides/01-introducao}
+\input{slides/02-fundamentacao}
+\input{slides/03-metodologia}
+\input{slides/04-resultados}
+\input{slides/05-conclusao}
+
+% Backup frames for questions: not counted in the frame total
+\appendix
+\input{slides/99-apendice}
+
+\end{document}

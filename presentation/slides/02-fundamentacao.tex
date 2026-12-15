@@ -1,0 +1,94 @@
+% Theoretical background: LLMs and context, cloud versus local, related work.
+
+\secao[Quack! O que já se sabe?]{fundamentacao}{Fundamentação teórica}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O modelo precisa saber como a placa está ligada}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{5pt}
+        \item LLM: rede neural que prevê o próximo \textit{token}, sobre a arquitetura
+          \textit{Transformer} \nota{\cite{vaswani2017}}
+        \item Gera código a partir de linguagem natural, mas erra no que o pedido não diz
+          \nota{\cite{chen2021}}
+        \item Nomear placa, componentes e ligações no \textit{prompt} rende mais código
+          funcional \nota{\cite{englhardt2024}}, sem ajuste fino \nota{\cite{liu2023}}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{terminal}{Acenda o LED vermelho}
+        \cc{\# sem a descrição da placa}\\
+        \ck{const int} LED\_PIN = \textcolor{duckorange}{??};\\
+        \cc{// o modelo precisa adivinhar}
+      \end{terminal}
+      \vspace{-0.1cm}
+      \begin{terminal}{Acenda o LED vermelho}
+        \cc{\# perfil: LED vermelho no GPIO 27}\\
+        \ck{const int} RED\_LED\_PIN = \textcolor{duckgreen}{27};
+      \end{terminal}
+      \vspace{-0.2cm}
+      {\scriptsize\color{inksoft}Ilustração com o perfil do ESP32 usado no trabalho.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Nuvem ou execução local?}
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    & \textbf{\faIcon{cloud}\enspace Nuvem} & \textbf{\faIcon{server}\enspace Local (adotado)} \\
+    \midrule
+    Modelo         & \marcasim\ acesso a modelos maiores & \marcanao\ limitado à memória do servidor \\
+    Custo          & \marcanao\ cobrado por uso          & \marcasim\ nenhum custo por requisição \\
+    Internet       & \marcanao\ obrigatória              & \marcasim\ funciona em rede isolada \\
+    Dados          & \marcanao\ enviados a terceiros     & \marcasim\ ficam na instituição \\
+    Infraestrutura & \marcasim\ nenhuma                  & \marcanao\ exige um servidor dedicado \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.3cm}
+  \begin{destaque}
+    \footnotesize
+    \textbf{Como rodar localmente:} modelos abertos, como o Llama~3
+    \nota{\cite{grattafiori2024}}; quantização em 4 bits, que põe 7 a 8 bilhões de parâmetros
+    em cerca de 5~GB; e o Ollama, que baixa, executa e expõe o modelo por uma API HTTP local
+    \nota{\cite{ollama2026}}.
+  \end{destaque}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Trabalhos relacionados}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{7.45cm}>{\raggedright\arraybackslash}X
+      >{\centering\arraybackslash}p{1.25cm}>{\centering\arraybackslash}p{0.9cm}
+      >{\centering\arraybackslash}p{0.8cm}@{}}
+    \toprule
+    \textbf{Trabalhos} & \textbf{Abordagem} & \textbf{Apoio ao código} & \textbf{Modelo local}
+      & \textbf{Ensino} \\
+    \midrule
+    \citeonline{duarte2024}; \citeonline{souza2014,souza2016}; \citeonline{parreira2021};
+      \citeonline{silvaf2023}
+      & Recursos de baixo custo & \marcanao & --- & \marcasim \\
+    \citeonline{englhardt2024}; \citeonline{jabrw2026}; \citeonline{babiuch2026}
+      & LLM para código embarcado & \marcasim & \marcanao & \marcanao \\
+    \citeonline{wang2025}; \citeonline{pham2023}; \citeonline{sousa2026}; \citeonline{silva2024}
+      & IA generativa no ensino & \marcasim & \marcanao & \marcasim \\
+    \citeonline{fruett2024}
+      & BitDogLab + ChatGPT & \marcasim & \marcanao & \marcasim \\
+    \midrule
+    \rowcolor{highlight}
+    \textbf{Este trabalho}
+      & \textbf{Perfil inserido pela plataforma} & \marcasim & \marcasim & \marcasim \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.25cm}
+  \small
+  \textbf{Lacuna:} o apoio automatizado à programação sempre depende de um modelo de terceiros;
+  nenhum trabalho o mantém na infraestrutura da instituição.
+\end{frame}

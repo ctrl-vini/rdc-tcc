@@ -1,0 +1,64 @@
+% Conclusion: objectives, contribution, limitations, future work and closing.
+
+\secao[Quack! E agora?]{conclusao}{Conclusão}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Conclusões}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      {\small\bfseries Objetivos cumpridos}\par\vspace{6pt}
+      \footnotesize
+      \renewcommand{\arraystretch}{1.45}
+      \begin{tabular}{@{}l@{\enspace}l@{\enspace}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+        \marcasim & \etiqueta{OE1} & Arquitetura em três partes; perfil da placa em JSON \\
+        \marcasim & \etiqueta{OE2} & API que monta o \textit{prompt} e acessa o modelo pelo Ollama \\
+        \marcasim & \etiqueta{OE3} & Interface com conversa, refinamento e painel de ligações \\
+        \marcasim & \etiqueta{OE4} & Avaliação em 10 atividades, 2 placas e 2 modelos \\
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{destaque}
+        \small
+        A estratégia de contexto da BitDogLab pode ser \textbf{automatizada} e executada
+        \textbf{inteiramente na instituição}, com um modelo aberto em um computador de 16~GB.
+      \end{destaque}
+      \vspace{0.1cm}
+      \footnotesize
+      \textbf{A troca:} modelos menores por independência da internet, custo zero por
+      requisição e dados na instituição.\par\vspace{4pt}
+      \textbf{Para Redes:} um serviço de IA na rede local, com tráfego pequeno.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Limitações e trabalhos futuros}
+  \begin{columns}[t]
+    \begin{column}{0.42\textwidth}
+      \begin{cartao}{Limitações}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item 10 atividades, 3 gerações: tendência, sem significância estatística
+          \item Cada atividade em uma só placa
+          \item Verificação pelo autor, sem turmas
+          \item Tempos dependem do servidor
+          \item Sem alerta de conflito de pinos
+        \end{itemize}
+      \end{cartao}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      {\small\bfseries Trabalhos futuros}\par\vspace{5pt}
+      \footnotesize
+      \begin{enumerate}\setlength{\itemsep}{3pt}
+        \item Aplicar com turmas de uma disciplina introdutória (exige comitê de ética)
+        \item Compilar e gravar pela plataforma, devolvendo os erros do compilador ao modelo
+        \item Simular código e circuito antes da gravação
+        \item Ampliar os perfis: novos componentes, componentes do professor e conflitos de pinos
+        \item Comparar modelos locais maiores com serviços comerciais nas mesmas atividades
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\encerramento{github.com/ctrl-vini/duckoder}{https://github.com/ctrl-vini/duckoder}

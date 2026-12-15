@@ -1,0 +1,269 @@
+% Methodology: research type, requirements, architecture, prompt, implementation
+% and evaluation procedure.
+
+\secao[Quack! Como foi feito?]{metodologia}{Metodologia}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Caracterização da pesquisa}
+  \begin{columns}[t]
+    \begin{column}{0.56\textwidth}
+      \begin{cartao}{Pesquisa aplicada, de caráter tecnológico}
+        \footnotesize
+        \begin{itemize}\setlength{\itemsep}{4pt}
+          \item Apresentação de produto: construir o sistema e demonstrar que atende aos
+            requisitos \nota{\cite{wazlawick2014}}
+          \item Ciclo de construção e avaliação de artefato \nota{\cite{hevner2004}}
+          \item \textbf{Prova de conceito:} um LLM aberto, na instituição e com o perfil da placa,
+            produz código utilizável em tempo de aula?
+        \end{itemize}
+      \end{cartao}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{cartao}{Fora do escopo}
+        \footnotesize
+        \renewcommand{\arraystretch}{1.25}
+        \begin{tabular}{@{}l@{\enspace}l@{}}
+          \marcanao & Projeto do \textit{hardware} \\
+          \marcanao & Treino ou ajuste fino \\
+          \marcanao & Gravação pela plataforma \\
+          \marcanao & Gráficos em tempo real \\
+          \marcanao & Testes com turmas \\
+        \end{tabular}
+      \end{cartao}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.2cm}
+  \nota{\scriptsize Sem participantes humanos, como em \citeonline{englhardt2024}: cada código
+    foi verificado pelo autor, na placa.}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Requisitos}
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \textbf{\small Funcionais}\par\vspace{5pt}
+      \footnotesize
+      \requisito{RF01}{Escolher a placa entre os perfis cadastrados}
+      \requisito{RF02}{Descrever a atividade em linguagem natural}
+      \requisito{RF03}{Montar o \textit{prompt} sozinho: perfil da placa + pedido}
+      \requisito{RF04}{Devolver o código com uma explicação}
+      \requisito{RF05}{Manter o histórico para refinar o código}
+      \requisito{RF06}{Indicar os pinos usados e como ligar os componentes}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{\small Não funcionais}\par\vspace{5pt}
+      \footnotesize
+      \requisito{RNF01}{Operar só na rede local, sem internet nem serviço pago}
+      \requisito{RNF02}{Exigir do estudante apenas navegador e IDE}
+      \requisito{RNF03}{Cadastrar placa por arquivo de configuração, sem mudar o código}
+
+      \vspace{0.2cm}
+      \begin{destaque}
+        \footnotesize
+        Limitações da BitDogLab viraram requisitos: nuvem, custo e terceiros
+        $\rightarrow$ \textbf{RNF01}; descrição carregada à mão $\rightarrow$ \textbf{RF03}.
+      \end{destaque}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Arquitetura}
+  \centering
+  \begin{tikzpicture}[
+      block/.style={draw=rule, fill=card, rounded corners=3pt, align=center, text width=3.1cm,
+        minimum height=1.3cm, font=\small, line width=0.6pt},
+      dark/.style={block, fill=duckbg, draw=duckbg, text=duckwhite},
+      arrow/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, color=inksoft},
+      lbl/.style={font=\scriptsize, text=inksoft, align=center}]
+    \node[block] (web) {\faIcon{globe}\enspace\textbf{Interface \textit{web}}\\
+      \scriptsize\color{inksoft}navegador do estudante};
+    \node[dark, right=1.8cm of web] (api) {\faIcon{server}\enspace\textbf{API REST}\\
+      \scriptsize\color{duckgray}perfis, \textit{prompt}, histórico, pinos};
+    \node[dark, right=1.8cm of api] (llm) {\faIcon{brain}\enspace\textbf{LLM aberto}\\
+      \scriptsize\color{duckgray}Ollama};
+    \node[block, below=0.9cm of web, text width=2.6cm, minimum height=0.9cm] (ide)
+      {\faIcon{laptop-code}\enspace IDE};
+    \node[block, right=1.7cm of ide, text width=2.6cm, minimum height=0.9cm] (board)
+      {\faIcon{microchip}\enspace Placa};
+
+    \begin{scope}[on background layer]
+      \node[draw=duckyellow!90!black, dashed, line width=0.8pt, rounded corners=5pt,
+        inner sep=0.28cm, fit=(api)(llm), fill=highlight!50] (server) {};
+    \end{scope}
+    \node[anchor=south east, font=\scriptsize\bfseries, text=amber]
+      at (server.north east) {servidor na rede local};
+
+    \draw[arrow] ([yshift=3mm]web.east) -- node[lbl, above] {pedido} ([yshift=3mm]api.west);
+    \draw[arrow] ([yshift=-3mm]api.west) -- node[lbl, below] {código} ([yshift=-3mm]web.east);
+    \draw[arrow] ([yshift=3mm]api.east) -- node[lbl, above] {\textit{prompt}} ([yshift=3mm]llm.west);
+    \draw[arrow] ([yshift=-3mm]llm.west) -- node[lbl, below] {resposta} ([yshift=-3mm]api.east);
+    \draw[arrow] (web) -- node[lbl, right] {cópia} (ide);
+    \draw[arrow] (ide) -- node[lbl, above] {USB} (board);
+    \node[lbl, anchor=west, align=left, text width=5.6cm] at ([xshift=0.6cm]board.east)
+      {HTTP + JSON nos dois trechos;\\ nenhuma chamada sai da rede local};
+  \end{tikzpicture}
+
+  \vspace{0.25cm}
+  \raggedright\footnotesize
+  \begin{columns}[t]
+    \begin{column}{0.31\textwidth}
+      \textbf{Interface só apresenta}\\ \color{inksoft}basta o navegador (RNF02)
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \textbf{API concentra as regras}\\ \color{inksoft}o estudante nunca vê o perfil (RF01 a RF06)
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \textbf{Modelo é trocável}\\ \color{inksoft}uma variável de ambiente: base da comparação
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Perfil de \textit{hardware} e montagem do \textit{prompt}}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \begin{terminal}[fontupper=\ttfamily\scriptsize]{cat perfis/esp32.json}
+        \{\\
+        \recuo{2}\ck{"id"}: \cs{"esp32"},\\
+        \recuo{2}\ck{"name"}: \cs{"ESP32 DevKit V1"},\\
+        \recuo{2}\ck{"components"}: [\\
+        \recuo{4}\{\ck{"name"}: \cs{"LED vermelho"},\\
+        \recuo{5}\ck{"type"}: \cs{"saída digital"},\\
+        \recuo{5}\ck{"pins"}: [\{\ck{"gpio"}: 27\}]\},\\
+        \recuo{4}\{\ck{"name"}: \cs{"Botão"}, \cc{...}\},\\
+        \recuo{4}\cc{...}\\
+        \recuo{2}],\\
+        \recuo{2}\ck{"notes"}: [\cc{...}]\\
+        \}
+      \end{terminal}
+      \vspace{-0.2cm}
+      {\scriptsize\color{inksoft}Trecho simplificado; um arquivo por placa (RNF03).}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          msg/.style={draw=rule, fill=card, rounded corners=2pt, text width=5.6cm, align=left,
+            font=\scriptsize, line width=0.6pt, inner sep=4pt},
+          arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, color=inksoft}]
+        \node[msg, fill=highlight, draw=duckyellow!90!black] (sys)
+          {\textbf{1. Sistema:} papel do modelo, formato da resposta e o \textbf{perfil da
+           placa} em JSON};
+        \node[msg, below=0.08cm of sys] (hist) {\textbf{2. Histórico} da conversa \hfill
+          {\color{inksoft}arquivo JSON}};
+        \node[msg, below=0.08cm of hist] (req) {\textbf{3. Pedido} do estudante \hfill
+          {\color{inksoft}texto livre}};
+        \node[draw=duckbg, fill=duckbg, text=duckwhite, rounded corners=2pt, font=\scriptsize,
+          below=0.45cm of req, minimum width=2.4cm, inner sep=4pt] (ollama)
+          {\faIcon{brain}\enspace Ollama};
+        \node[msg, below=0.45cm of ollama] (out)
+          {Resposta separada em \textbf{código} e \textbf{explicação}; pinos identificados no
+           código (\texttt{pinMode}, \texttt{digitalWrite}, \dots) para o painel da placa};
+        \draw[arrow] (req) -- (ollama);
+        \draw[arrow] (ollama) -- (out);
+        \node[font=\scriptsize\bfseries, text=amber, anchor=west]
+          at ([xshift=0.15cm]ollama.east) {montado pela API};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Implementação}
+  \begin{tcbraster}[raster columns=3, raster equal height=rows, raster column skip=0.25cm,
+      raster row skip=0.25cm]
+    \cartaopilar{python}{API}{FastAPI e Uvicorn, em camadas: rotas, serviços e acesso ao
+      modelo e aos arquivos}
+    \cartaopilar{brain}{Modelo}{Biblioteca oficial do Ollama; nome do modelo em variável de
+      ambiente}
+    \cartaopilar{html5}{Interface}{HTML, CSS e JavaScript puros, sem compilação e sem nada
+      vindo da internet}
+    \cartaopilar{microchip}{Placas}{Um perfil JSON por placa: ESP32, UNO R3, UNO R4,
+      Mega 2560 e Nano}
+    \cartaopilar{docker}{Implantação}{API e Ollama em contêineres (Docker Compose); offline
+      depois de baixar o modelo}
+    \cartaopilar{vial}{Testes}{87 testes automatizados, com o modelo substituído por uma
+      simulação}
+  \end{tcbraster}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Procedimento de avaliação}
+  \centering
+  \begin{tikzpicture}[
+      st/.style={draw=rule, fill=card, rounded corners=3pt, align=center, minimum width=1.95cm,
+        minimum height=0.95cm, font=\scriptsize, line width=0.6pt},
+      arrow/.style={-{Stealth[length=2mm]}, line width=0.8pt, color=inksoft}]
+    \node[st] (s1) {Pedido\\\color{inksoft}pela API};
+    \node[st, right=0.32cm of s1] (s2) {Código\\\color{inksoft}sem edição};
+    \node[st, right=0.32cm of s2] (s3) {Compilar\\\color{inksoft}na IDE};
+    \node[st, right=0.32cm of s3] (s4) {Gravar\\\color{inksoft}na placa};
+    \node[st, right=0.32cm of s4] (s5) {Observar\\\color{inksoft}na bancada};
+    \node[st, right=0.32cm of s5, fill=highlight, draw=duckyellow!90!black] (ok)
+      {\marcasim\ \textbf{Funcional}\\\color{inksoft}faz o pedido};
+    \foreach \a/\b in {s1/s2, s2/s3, s3/s4, s4/s5, s5/ok} \draw[arrow] (\a) -- (\b);
+    \draw[arrow, color=bad!80] (s5.south) -- ++(0,-0.42) -| node[pos=0.25, below, font=\scriptsize,
+      text=inksoft] {falhou: o erro volta pela conversa, em até 2 rodadas de refinamento} (s2.south);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \raggedright
+  \begin{columns}[t]
+    \begin{column}{0.5\textwidth}
+      \begin{cartao}{Dois modelos abertos, 4 bits}
+        \footnotesize
+        \textcolor{seriesqwen}{\rule{7pt}{7pt}}\enspace\textbf{Qwen2.5-Coder 7B}, para código\\[2pt]
+        \textcolor{seriesllama}{\rule{7pt}{7pt}}\enspace\textbf{Llama 3.1 8B}, de uso geral\\[2pt]
+        {\color{inksoft}\scriptsize\citeonline{hui2024}; \citeonline{grattafiori2024}}
+      \end{cartao}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{cartao}{Métricas}
+        \footnotesize
+        \textbf{Códigos funcionais}: 1.\textsuperscript{a} resposta e após refino\\[2pt]
+        \textbf{Tempo de resposta}: medido pela API\\[2pt]
+        {\color{inksoft}Mac mini M4, 16~GB, Ollama na GPU integrada}
+      \end{cartao}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Dez atividades de complexidade crescente}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \scriptsize
+      \renewcommand{\arraystretch}{1.12}
+      \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xll@{}}
+        \toprule
+        & \textbf{Atividade} & \textbf{Nível} & \textbf{Placa} \\
+        \midrule
+        A1  & Piscar o LED embutido                      & \nivel{1} & Mega 2560 \\
+        A2  & Variar o brilho de um LED por PWM          & \nivel{1} & ESP32 \\
+        A3  & Ler um botão e acionar um LED              & \nivel{1} & Mega 2560 \\
+        A4  & Tocar uma sequência de tons no \textit{buzzer} & \nivel{2} & Mega 2560 \\
+        A5  & Imprimir a temperatura na porta serial     & \nivel{2} & Mega 2560 \\
+        A6  & Mostrar as leituras em um \textit{display} I2C & \nivel{2} & ESP32 \\
+        A7  & Acender LEDs por faixa do potenciômetro    & \nivel{2} & Mega 2560 \\
+        A8  & Conectar ao WiFi e mostrar o IP            & \nivel{3} & ESP32 \\
+        A9  & Servir as leituras em uma página \textit{web} & \nivel{3} & ESP32 \\
+        A10 & Acionar um atuador por requisições HTTP    & \nivel{3} & ESP32 \\
+        \bottomrule
+      \end{tabularx}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \begin{destaque}
+        \centering
+        {\fontsize{11}{13}\selectfont\ttfamily 10 $\times$ 3 $\times$ 2}\\[2pt]
+        \numero{60}\\
+        \footnotesize gerações de código\\
+        \color{inksoft}\scriptsize atividades $\times$ repetições $\times$ modelos
+      \end{destaque}
+      \vspace{0.15cm}
+      \footnotesize
+      O ESP32 fica com o que depende dele: WiFi (A8 a A10), PWM com API própria (A2) e I2C
+      em pinos configuráveis (A6).
+    \end{column}
+  \end{columns}
+\end{frame}

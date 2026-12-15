@@ -1,0 +1,127 @@
+% Introduction: problem, related approach (BitDogLab), proposal and objectives.
+
+\secao[Quack! Qual é o problema?]{introducao}{Introdução}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{O \textit{hardware} ficou acessível; programar, nem tanto}
+  \centering
+  \begin{tikzpicture}[
+      etapa/.style={draw=rule, fill=card, rounded corners=3pt, minimum width=3.6cm,
+        minimum height=0.95cm, align=center, font=\small, line width=0.6pt},
+      arrow/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, color=inksoft}]
+    \node[etapa] (board) {\faIcon{microchip}\enspace Placa didática};
+    \node[etapa, right=1.1cm of board, fill=highlight, draw=duckyellow!90!black, line width=1pt]
+      (code) {\faIcon{code}\enspace\textbf{Escrever o código}\\[1pt]
+      \scriptsize\bfseries\color{amber}barreira para iniciantes};
+    \node[etapa, right=1.1cm of code] (test) {\faIcon{usb}\enspace Gravar e testar};
+    \draw[arrow] (board) -- (code);
+    \draw[arrow] (code) -- (test);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \begin{cartao}{Placas de baixo custo para o ensino}
+        \footnotesize
+        \begin{itemize}
+          \item ESP32 em aquisição e controle
+          \item Plantas simuladas em tempo real
+          \item Placa aberta BitDogLab
+        \end{itemize}
+        \vspace{2pt}
+        {\scriptsize\color{inksoft}\citeonline{duarte2024}; \citeonline{souza2014};
+          \citeonline{fruett2024}}
+      \end{cartao}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{cartao}{Mas a programação continua difícil}
+        \footnotesize
+        \begin{itemize}
+          \item Relatos com Arduino em sala de aula
+          \item Revisões sobre IA generativa no ensino de programação
+        \end{itemize}
+        \vspace{2pt}
+        {\scriptsize\color{inksoft}\citeonline{silvaf2023}; \citeonline{sousa2026}}
+      \end{cartao}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Uma saída já testada: o LLM como apoio}
+  \small
+  Na BitDogLab, o ChatGPT recebe a \textbf{descrição do \textit{hardware}} (que componente está
+  em que pino) e, a partir dela, gera e corrige o código da placa \nota{\cite{fruett2024}}.
+
+  \vspace{0.2cm}
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=rule, fill=card, rounded corners=3pt, minimum height=1cm,
+        align=center, font=\small, line width=0.6pt, inner xsep=8pt},
+      arrow/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, color=inksoft},
+      lbl/.style={font=\scriptsize, text=inksoft, align=center}]
+    \node[box] (desc) {Descrição do \textit{hardware}\\\scriptsize\color{inksoft}texto colado no \textit{chat}};
+    \node[box, right=1.6cm of desc, fill=duckbg, text=duckwhite, draw=duckbg] (gpt)
+      {\faIcon{cloud}\enspace ChatGPT\\\scriptsize\color{duckgray}serviço em nuvem};
+    \node[box, right=1.6cm of gpt] (code) {\faIcon{code}\enspace Código da placa};
+    \draw[arrow] (desc) -- node[lbl, above] {manual} (gpt);
+    \draw[arrow] (gpt) -- node[lbl, above] {internet} (code);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  \raggedright
+  \textbf{O preço dessa abordagem:}\par\vspace{0.1cm}
+
+  \begin{tcbraster}[raster columns=4, raster equal height, raster column skip=0.25cm]
+    \cartaoicone{wifi}{Depende de internet}
+    \cartaoicone{dollar-sign}{Custo pelo uso do serviço}
+    \cartaoicone{user-shield}{Conversas vão para terceiros}
+    \cartaoicone{paste}{Descrição colada à mão no \textit{chat}}
+  \end{tcbraster}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Proposta: Duckoder}
+  \small
+  A mesma assistência, oferecida \textbf{dentro da rede local} da instituição.
+
+  \vspace{0.3cm}
+  \begin{tcbraster}[raster columns=3, raster equal height, raster column skip=0.3cm]
+    \cartaopilar{globe}{Interface \textit{web}}{O estudante escolhe a placa, descreve em linguagem
+      natural o que ela deve fazer, refina o código e vê como ligar os componentes.}
+    \cartaopilar{server}{API REST}{Guarda os perfis de \textit{hardware}, monta o \textit{prompt}
+      sozinha e mantém o histórico das conversas.}
+    \cartaopilar{brain}{LLM aberto}{Executado em um servidor da rede local por meio do Ollama, sem
+      serviço em nuvem.}
+  \end{tcbraster}
+
+  \vspace{0.3cm}
+  \begin{destaque}[halign=center]
+    \faIcon{network-wired}\enspace Sem internet
+    \qquad\faIcon{dollar-sign}\enspace Sem custo por requisição
+    \qquad\faIcon{university}\enspace Dados na instituição
+  \end{destaque}
+\end{frame}
+
+% ---------------------------------------------------------------------------
+\begin{frame}{Objetivos}
+  \begin{destaque}
+    \small
+    \textbf{Geral.} Desenvolver e validar, como prova de conceito, uma plataforma \textit{web}
+    integrada a um LLM executado localmente para a geração de código de placas didáticas de
+    sistemas embarcados, sem depender de serviços em nuvem.
+  \end{destaque}
+
+  \vspace{0.2cm}
+  \begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=0.3cm,
+      raster row skip=0.18cm]
+    \cartaoetiqueta{OE1}{Definir requisitos e arquitetura, incluindo o formato da descrição de
+      \textit{hardware} usada como contexto}
+    \cartaoetiqueta{OE2}{Implementar a API REST que integra o LLM na rede local e insere a
+      descrição da placa nas requisições}
+    \cartaoetiqueta{OE3}{Construir a interface \textit{web} em que o estudante descreve a
+      atividade e recebe o código explicado}
+    \cartaoetiqueta{OE4}{Avaliar a plataforma em atividades práticas: taxa de códigos
+      funcionais e tempo de resposta}
+  \end{tcbraster}
+\end{frame}
