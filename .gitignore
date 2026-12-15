@@ -2,3 +2,17 @@ build/*
 .vscode/*
 *.DS_Store
 Claude outputs/
+# LaTeX outputs when compiling in place (without -outdir=build)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.loq
+*.lot
+*.out
+*.synctex.gz
+*.toc
+main.pdf
