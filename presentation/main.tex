@@ -13,6 +13,11 @@
 % Theme: Duckoder identity on top of the IFCE template (beamerthemeduckoder.sty)
 \usetheme{duckoder}
 
+% Speaker notes on the right half of each page, only when built from notas.tex
+\ifdefined\comnotas
+  \setbeameroption{show notes on second screen=right}
+\fi
+
 % Author-date citations (ABNT), same database and options as the thesis
 \usepackage[alf]{abntex2cite}
 \AtBeginDocument{\citeoption{ifce-options}}

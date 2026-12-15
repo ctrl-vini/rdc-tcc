@@ -2,6 +2,7 @@
 % and evaluation procedure.
 
 \secao[Quack! Como foi feito?]{metodologia}{Metodologia}
+\roteiro{\item Terceira parte: como foi feito}{Terceira parte: como o sistema foi feito.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Caracterização da pesquisa}
@@ -37,6 +38,7 @@
   \nota{\scriptsize Sem participantes humanos, como em \citeonline{englhardt2024}: cada código
     foi verificado pelo autor, na placa.}
 \end{frame}
+\roteiro{\item Prova de conceito: mostrar que funciona \item Não mede se os alunos aprendem mais \item Turmas ficam para o futuro}{Aqui o trabalho explica que tipo de pesquisa ele é. É uma prova de conceito: o objetivo é mostrar que a ideia funciona na prática, e não medir se os alunos aprendem mais. Por isso, algumas coisas ficaram de fora, como testar com turmas de alunos, que fica para um trabalho futuro.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Requisitos}
@@ -67,6 +69,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Lista do que o sistema precisa fazer \item Ex.: escolher a placa, pedido em português, mostrar os fios \item Sem internet, só o navegador \item Cada problema virou um requisito}{Estes são os requisitos, ou seja, a lista do que o sistema precisa fazer. Por exemplo: deixar o aluno escolher a placa, aceitar o pedido em português, montar o pedido para a inteligência artificial sozinho e mostrar onde ligar cada fio. E também regras gerais, como funcionar sem internet e precisar só do navegador. Cada problema da solução anterior virou um requisito.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Arquitetura}
@@ -119,6 +122,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Site $\rightarrow$ servidor $\rightarrow$ IA, e a resposta volta \item Tudo dentro da rede da escola \item O aluno copia e grava pelo USB}{Este desenho mostra como as partes conversam. O site, no navegador do aluno, manda o pedido para o servidor. O servidor junta o pedido com a descrição da placa e manda para a inteligência artificial. A resposta volta pelo mesmo caminho. Tudo isso acontece dentro da rede da escola. Depois, o aluno copia o código e grava na placa pelo cabo USB.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Perfil de \textit{hardware} e montagem do \textit{prompt}}
@@ -168,6 +172,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Ficha da placa: peças e pinos \item Servidor junta instruções com a ficha, histórico e pedido \item Na volta: separa código e explicação, acha os pinos}{Aqui está o coração do sistema: a ficha de cada placa. É um arquivo que diz quais peças existem e em quais pinos elas estão ligadas. Toda vez que o aluno faz um pedido, o servidor junta três coisas para a inteligência artificial: as instruções com a ficha da placa, o histórico da conversa e o pedido do aluno. Na volta, o servidor separa o código da explicação e descobre quais pinos o código usa.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Implementação}
@@ -187,6 +192,7 @@
       simulação}
   \end{tcbraster}
 \end{frame}
+\roteiro{\item Servidor em Python; site em HTML, CSS e JavaScript \item Fichas para cinco placas \item Um comando com Docker; 87 testes}{Este slide mostra as ferramentas usadas. O servidor foi feito em Python. O site foi feito com HTML, CSS e JavaScript, sem nada baixado da internet. O sistema já tem fichas para cinco placas diferentes. Tudo sobe com um único comando, usando Docker. E existem oitenta e sete testes automáticos que conferem se tudo continua funcionando.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Procedimento de avaliação}
@@ -228,6 +234,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Pedido, compilar, gravar, observar \item Certo: a placa faz o que foi pedido \item O erro volta para a IA, até duas vezes \item Qwen (código) contra Llama (uso geral)}{Aqui está como o teste foi feito. Cada pedido foi enviado ao sistema. O código que voltou foi compilado, gravado na placa e observado. Se a placa fez o que foi pedido, o código conta como certo. Se deu errado, o erro foi enviado de volta para a inteligência artificial tentar corrigir, até duas vezes. Foram comparados dois modelos: um especialista em código, o Qwen, e um de uso geral, o Llama.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Dez atividades de complexidade crescente}
@@ -267,3 +274,4 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Dez atividades, da luz piscando ao controle pela rede \item Três vezes para cada modelo \item 10 $\times$ 3 $\times$ 2 = 60 códigos em placas reais}{Estas são as dez atividades do teste, da mais fácil para a mais difícil. A mais simples é piscar uma luz. A mais difícil é controlar um dispositivo pela rede. Cada atividade foi pedida três vezes para cada modelo. Dez atividades, vezes três, vezes dois modelos: sessenta códigos, todos testados em placas reais.}

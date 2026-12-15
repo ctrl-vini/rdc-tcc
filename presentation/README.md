@@ -18,6 +18,18 @@ The PDF is written to `build/main.pdf`; `apresentacao.pdf`, at the repository ro
 Overleaf with pdfLaTeX. Fonts and packages: Fira Sans, Fira Mono, fontawesome5, tcolorbox,
 pgfplots, qrcode, appendixnumberbeamer and abntex2cite (all in a full TeX Live or MacTeX).
 
+### With speaker notes
+
+```bash
+latexmk -pdf -outdir=build notas.tex
+```
+
+`notas.tex` builds the same slides with the speaker notes (cues and the full script) on the right
+half of each page. `apresentacao-notas.pdf`, at the repository root, is a copy of `build/notas.pdf`.
+To present, open it in a viewer that sends each half to a different screen, for example
+`pdfpc --notes=right apresentacao-notas.pdf`: the audience sees the slide, the presenter sees the
+notes. The notes live in the slide files, as a `\roteiro{cues}{script}` after each frame.
+
 ## Structure
 
 ```text

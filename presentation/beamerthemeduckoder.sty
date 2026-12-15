@@ -396,6 +396,31 @@
   \end{frame}
   \endgroup}
 
+% ---------------------------------------------------------------------------
+% Speaker notes: shown only in the build started from notas.tex
+% ---------------------------------------------------------------------------
+\setbeamercolor{note page}{bg=paper, fg=ink}
+\setbeamerfont{note page}{size=\small}
+\setbeamertemplate{note page}{%
+  \vskip0.5cm
+  \hskip0.2cm\begin{minipage}[t]{\dimexpr\paperwidth-2.4cm\relax}
+    \raggedright
+    {\ttfamily\scriptsize\textcolor{amber}{duckoder}\textcolor{inksoft}{\enspace notas\enspace
+      \ifnum\c@framenumber>0 slide \insertframenumber\,/\,\inserttotalframenumber\else capa\fi}}\par
+    \vspace{0.25cm}
+    \insertnote
+  \end{minipage}}
+
+% \roteiro{\item cue \item cue}{script}: cues as a list, then the full script
+\newcommand{\duck@noteitem}{\par\noindent\hangindent=1.1em\hangafter=1
+  \makebox[1.1em][l]{\duckbullet}\ignorespaces}
+\newcommand{\roteiro}[2]{\note{%
+  {\large\let\item\duck@noteitem\setlength{\parskip}{3pt}#1\par}
+  \vspace{0.25cm}
+  {\color{rule}\rule{\linewidth}{0.6pt}}\par
+  \vspace{0.15cm}
+  {\normalsize #2}}}
+
 % Table of contents as a directory listing
 \setbeamertemplate{section in toc}{%
   {\ttfamily\color{duckyellow}\ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber/}%

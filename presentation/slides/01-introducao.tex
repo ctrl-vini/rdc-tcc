@@ -1,6 +1,7 @@
 % Introduction: problem, related approach (BitDogLab), proposal and objectives.
 
 \secao[Quack! Qual é o problema?]{introducao}{Introdução}
+\roteiro{\item Primeira parte: introdução}{Primeira parte: a introdução.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{O \textit{hardware} ficou acessível; programar, nem tanto}
@@ -46,6 +47,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item As placas ficaram baratas \item O difícil agora é escrever o código \item O obstáculo passou a ser a programação}{Este slide mostra o problema. Hoje as placas eletrônicas para ensino são baratas. O que ficou difícil é outra coisa: escrever o código que faz a placa funcionar. Quem está começando trava justamente nessa etapa. Então o obstáculo deixou de ser o equipamento e passou a ser a programação.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Uma saída já testada: o LLM como apoio}
@@ -79,6 +81,7 @@
     \cartaoicone{paste}{Descrição colada à mão no \textit{chat}}
   \end{tcbraster}
 \end{frame}
+\roteiro{\item BitDogLab: explica ao ChatGPT como a placa está montada \item Funciona, mas tem quatro problemas \item Internet, dinheiro, dados para fora, descrição colada à mão}{Aqui aparece uma solução que outros pesquisadores já testaram, chamada BitDogLab. Eles explicam ao ChatGPT como a placa está montada, por exemplo, qual luz está ligada em qual pino. Com isso, o ChatGPT consegue escrever o código certo. Funciona, mas tem quatro problemas. Precisa de internet. Custa dinheiro. As conversas dos alunos vão para uma empresa de fora. E alguém precisa colar a descrição da placa na mão.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Proposta: Duckoder}
@@ -102,6 +105,7 @@
     \qquad\faIcon{university}\enspace Dados na instituição
   \end{destaque}
 \end{frame}
+\roteiro{\item Mesma ideia, tudo dentro da escola \item Três partes: site, API e IA aberta na escola \item Os quatro problemas somem}{Esta é a proposta: o Duckoder. A ideia é a mesma, mas tudo fica dentro da escola. São três partes. Um site, onde o aluno escolhe a placa e escreve o que quer. Um programa no servidor, chamado API, que já sabe como cada placa é montada e monta o pedido sozinho. E uma inteligência artificial aberta, rodando num computador da própria escola. Assim, os quatro problemas somem.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Objetivos}
@@ -125,3 +129,4 @@
       funcionais e tempo de resposta}
   \end{tcbraster}
 \end{frame}
+\roteiro{\item Principal: construir e provar que funciona \item Quatro passos: planejar, servidor, site, testar com placas reais}{Aqui estão os objetivos. O principal é construir esse sistema e provar que ele funciona. Para isso, foram quatro passos: planejar como o sistema seria, construir a parte do servidor, construir o site e testar de verdade, com placas reais, contando quantos códigos funcionam e quanto tempo eles demoram.}

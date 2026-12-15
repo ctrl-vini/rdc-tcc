@@ -3,6 +3,7 @@
 % thesis and from avaliacao/geracoes.csv (data/tempos-*.dat).
 
 \secao[Quack! Funcionou?]{resultados}{Resultados}
+\roteiro{\item Quarta parte: resultados}{Quarta parte: os resultados.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{A plataforma em uso: pedido e refinamento}
@@ -26,6 +27,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Pedido: luz vermelha com o botão \item Pinos certos sem o aluno dizer \item Pino queimou: nova versão \item 24 s e depois 7 s}{Este slide mostra o sistema funcionando. O aluno pede para a luz vermelha acender quando o botão for apertado. O código veio com os pinos certos, sem o aluno precisar dizer quais eram. Depois, o aluno avisa que um pino queimou, e o sistema gera uma nova versão usando outro pino. A primeira resposta demorou cerca de vinte e quatro segundos, e a segunda, só sete.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{A plataforma em uso: painel da placa}
@@ -49,6 +51,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item O painel mostra só os pinos usados e os fios \item Problema: pino do relé, sem aviso \item Limitação registrada}{Aqui está o painel da placa. Ele mostra o desenho da placa e destaca só os pinos que o código usa, dizendo onde ligar cada fio. Mas apareceu um problema: a inteligência artificial escolheu um pino que já era de outra peça, o relé, e o painel não avisou. Isso ficou registrado como uma limitação.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Taxa de códigos funcionais}
@@ -108,6 +111,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Qwen: 83\% de primeira, 87\% com correções \item Llama: 67\% e 77\% \item Fáceis: os dois acertaram tudo \item Difíceis: Qwen bem melhor de primeira}{Este é o resultado principal. O modelo especialista em código acertou oitenta e três por cento das vezes logo na primeira tentativa, e oitenta e sete por cento depois das correções. O modelo de uso geral acertou sessenta e sete e setenta e sete por cento. Nas atividades fáceis, os dois acertaram tudo. Nas difíceis, o especialista foi bem melhor na primeira tentativa.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Onde os modelos erraram}
@@ -139,6 +143,7 @@
     acaso, como observam \citeonline{babiuch2026} com 27 modelos.
   \end{destaque}
 \end{frame}
+\roteiro{\item Erros em bibliotecas (tela, servidor web) \item O mesmo erro nas três tentativas \item Não foi azar: o modelo não conhecia}{Aqui estão os erros. Eles aconteceram quase sempre com bibliotecas específicas, que são pacotes de código prontos, como os da tela e os do servidor web. E o mesmo erro se repetia nas três tentativas do mesmo modelo. Ou seja, não foi azar: o modelo simplesmente não conhecia bem aquelas bibliotecas.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Refinamento: o compilador ajuda, a descrição não}
@@ -171,6 +176,7 @@
     Converge com \citeonline{englhardt2024}: devolver a saída do compilador ao modelo.
   \end{destaque}
 \end{frame}
+\roteiro{\item 15 falharam de primeira \item Erro de compilação: metade corrigida \item Comportamento errado: nenhum corrigido \item O compilador aponta o erro; o comportamento precisa ser descrito}{Este slide mostra se as correções funcionaram. Quinze códigos falharam na primeira tentativa. Quando o erro era de compilação, a inteligência artificial conseguiu corrigir metade. Quando o código rodava, mas fazia a coisa errada, ela não corrigiu nenhum. A razão é simples: o compilador diz exatamente onde está o erro. Já um comportamento errado depende de alguém descrever o que viu.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Tempo de resposta}
@@ -213,6 +219,7 @@
     \end{column}
   \end{columns}
 \end{frame}
+\roteiro{\item Cada ponto é um código \item Código maior, mais demora (linha reta) \item Média de 12 a 14 s \item Primeira vez: carregar o modelo}{Aqui está o tempo de resposta. Cada ponto é um dos sessenta códigos. Quanto maior o código, mais demora, numa linha quase reta. A média ficou entre doze e catorze segundos por resposta. Na primeira vez depois de um tempo parado, ainda soma o tempo de carregar o modelo.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{E a rede?}
@@ -246,6 +253,7 @@
     servidor, então o meio físico não entra na medida; a 100~Mbit/s, 4,4~kB levam cerca de
     0,35~ms.}
 \end{frame}
+\roteiro{\item Quase todo o tempo é a IA pensando \item Rede: milésimos de segundo \item O gargalo é o processamento, não a rede}{Este slide fala da rede. A barra mostra que quase todo o tempo é gasto pela inteligência artificial pensando. A comunicação pela rede levou só alguns milésimos de segundo, tão pouco que nem aparece no desenho. Ou seja, o gargalo não é a rede, é o processamento do modelo.}
 
 % ---------------------------------------------------------------------------
 \begin{frame}{Discussão}
@@ -266,3 +274,4 @@
     \citeonline{parreira2021}, a contribuição é complementar: atua na escrita do código, para
     qualquer placa com perfil.}
 \end{frame}
+\roteiro{\item Dá para rodar dentro da escola \item Os erros vêm do modelo, não do sistema \item A IA corrige bem com o compilador: próximo passo é o sistema compilar}{Aqui estão as lições dos números. Primeiro: dá para rodar isso dentro da escola. Segundo: os erros vêm das limitações do modelo com certas bibliotecas, e não do sistema. Terceiro: a inteligência artificial corrige bem quando recebe a mensagem do compilador. Por isso, um próximo passo seria o próprio sistema compilar o código.}
