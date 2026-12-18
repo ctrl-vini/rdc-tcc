@@ -19,7 +19,7 @@ O \autoref{qua:requirements-coverage} relaciona cada requisito definido no \auto
 
 Além da verificação manual, o código conta com 87 testes automatizados, que substituem o modelo por uma implementação simulada e são executados a cada alteração enviada ao repositório. Todos os requisitos foram atendidos; a \autoref{sec:results-web} discute uma limitação observada no painel da placa.
 
-\begin{quadro}[!htb]
+\begin{quadro}[H]
   \centering
   \caption{Mecanismo de implementação que atende cada requisito}
   \label{qua:requirements-coverage}
@@ -54,7 +54,7 @@ Além da verificação manual, o código conta com 87 testes automatizados, que 
 
 Os recursos expostos pela API são apresentados no \autoref{qua:endpoints}. Os caminhos e os campos seguem a língua inglesa, como o restante do código-fonte; apenas os textos lidos pelo estudante estão em português. Os quatro primeiros recursos da lista atendem ao fluxo principal, do RF01 ao RF05; o perfil completo da placa e o recurso de uso de pinos alimentam o painel da placa (RF06); e o último informa a versão da plataforma em execução.
 
-\begin{quadro}[!htb]
+\begin{quadro}[H]
   \centering
   \caption{Recursos expostos pela API}
   \label{qua:endpoints}
@@ -82,7 +82,7 @@ Os recursos expostos pela API são apresentados no \autoref{qua:endpoints}. Os c
 
 O \autoref{qua:request-example} mostra uma requisição de geração de código e a resposta correspondente, retiradas da conversa apresentada na \autoref{sec:results-web}. O estudante envia apenas a descrição da atividade, no campo \texttt{content}, pois a placa já está associada à conversa e o perfil de \textit{hardware} é inserido no \textit{prompt} pelo servidor, sem passar pelo cliente.
 
-\begin{quadro}[!htb]
+\begin{quadro}[H]
   \centering
   \caption{Exemplo de requisição e resposta da API}
   \label{qua:request-example}
@@ -121,7 +121,7 @@ O campo \texttt{content} guarda a resposta do modelo na íntegra, e as duas part
 
 A \autoref{fig:interface-conversation} mostra a interface ao fim da conversa usada na verificação dos requisitos. A placa escolhida, o ESP32 DevKit V1, aparece na barra superior. O estudante pediu, em texto livre, que o LED vermelho acendesse enquanto o botão estivesse pressionado, e a plataforma devolveu a versão 1 do código, seguida da explicação gerada pelo modelo. Em seguida, o estudante informou que o GPIO 27 havia queimado e pediu que o LED fosse ligado em outro pino livre; a versão 2 manteve o restante do código e alterou apenas a constante do pino do LED. Cada versão traz as ações de cópia e de visualização das ligações, e cada resposta termina com o modelo que a gerou e o tempo de geração. A primeira resposta levou 24,1~s, dos quais 13,6~s foram gastos no carregamento do modelo em memória, por ser a primeira requisição após a inicialização do servidor; a segunda, com o modelo já carregado, levou 7,1~s.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \caption{Interface do Duckoder ao fim de uma conversa com refinamento}
   \label{fig:interface-conversation}
@@ -131,7 +131,7 @@ A \autoref{fig:interface-conversation} mostra a interface ao fim da conversa usa
 
 A \autoref{fig:board-pane} mostra o painel da placa aberto na versão 2. O desenho destaca apenas os pinos usados pelo código, D23 e D4, com o nome do componente ligado a cada um, e o painel informa qual placa selecionar na Arduino IDE. Como o LED vermelho estava no GPIO 27 na versão anterior, um aviso indica que o componente mudou de pino e onde ligar o fio. Abaixo do desenho, cada componente aparece com o pino ao qual cada terminal deve ser ligado.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \caption{Painel da placa com as ligações da versão 2 do código}
   \label{fig:board-pane}
@@ -151,7 +151,7 @@ As dez atividades do \autoref{qua:activities} foram submetidas três vezes a cad
 
 A \autoref{tab:functional-rate} apresenta, para cada atividade, a placa em que foi executada, quantas das três gerações produziram código funcional já na primeira resposta e quantas passaram a funcionar após as rodadas de refinamento.
 
-\begin{table}[!htb]
+\begin{table}[H]
   \centering
   \caption{Códigos funcionais por atividade, em três gerações por modelo}
   \label{tab:functional-rate}
@@ -200,14 +200,14 @@ Na A10, as três gerações do Qwen2.5-Coder funcionaram na primeira resposta, t
 
 Somadas as duas placas, o Qwen2.5-Coder produziu código funcional na primeira resposta em 25 das 30 gerações (83\%) e chegou a 26 (87\%) com o refinamento; o Llama 3.1, em 20 (67\%) e 23 (77\%), respectivamente. O modelo treinado para código teve, portanto, o melhor desempenho, sobretudo na primeira resposta. A taxa caiu com a complexidade das atividades, mas de forma diferente nos dois modelos. Nas atividades de complexidade baixa, as 18 gerações funcionaram na primeira resposta. Nas de complexidade média, o Qwen2.5-Coder acertou 9 das 12 na primeira resposta, e o Llama 3.1, 7; nas de complexidade alta, 7 e 4 das 9, respectivamente, embora o refinamento tenha levado o Llama 3.1 ao mesmo total de 7. As falhas concentraram-se em poucas atividades e tenderam a se repetir nas três gerações do mesmo modelo, como no construtor do \textit{display} na A6 e na leitura das requisições na A10, no Llama 3.1, o que indica lacunas do modelo sobre bibliotecas específicas, e não variação aleatória entre gerações.
 
-Das 15 gerações que falharam na primeira resposta, 8 não compilaram e 7 compilaram, mas não produziram o comportamento pedido. O refinamento recuperou 4 delas, todas com erro de compilação, e nenhuma das 7 com comportamento diferente. A diferença está na informação que chega ao modelo. A mensagem do compilador aponta a linha e a causa do erro, enquanto o comportamento observado precisa ser descrito pelo estudante, e, nesses casos, as respostas de correção tenderam a alterar partes do código sem relação com o defeito. Mesmo entre os erros de compilação, metade não foi recuperada, em geral porque o modelo substituiu uma função inexistente por outra, também inexistente.
+Das 15 gerações que falharam na primeira resposta, 8 não compilaram e 7 compilaram, mas não produziram o comportamento pedido. O refinamento recuperou 4 delas, todas com erro de compilação, e nenhuma das 7 com comportamento diferente. A diferença está na informação que chega ao modelo. A mensagem do compilador aponta a linha e a causa do erro, enquanto o comportamento observado precisa ser descrito pelo estudante, e, nesses casos, as respostas de correção tenderam a alterar partes do código sem relação com o defeito. Mesmo entre os erros de compilação, metade não foi recuperada, em geral porque o modelo substituiu uma função inexistente por outra, também inexistente. Os caminhos para tratar os dois tipos de erro são retomados como trabalhos futuros no \autoref{chap:conclusion}: a compilação integrada à plataforma, que devolveria as mensagens do compilador ao modelo sem intervenção do estudante, e a simulação do circuito, que ajudaria o estudante a descrever com mais precisão o comportamento observado nos erros de lógica.
 
 \subsection{Tempo de resposta}
 \label{subsec:results-time}
 
-A \autoref{tab:response-time} apresenta o tempo de resposta do modelo por atividade, em segundos, como média e desvio padrão das três gerações. Os valores são os registrados pela API no campo \texttt{elapsed\_ms}.
+A \autoref{tab:response-time} apresenta o tempo de resposta do modelo por atividade, em segundos, como média e desvio padrão das três gerações. Os valores são os registrados pela API no campo \texttt{elapsed\_ms}. A coluna Placa apenas identifica a placa em que cada atividade foi executada: o tempo corresponde ao intervalo entre o envio do \textit{prompt} ao modelo e o recebimento da resposta completa no servidor, sem incluir a cópia, a compilação e a gravação do código, conforme a \autoref{sec:method-evaluation}. A placa, portanto, não entra na medição, e as diferenças entre as atividades decorrem do tamanho do código gerado, como se discute a seguir.
 
-\begin{table}[!htb]
+\begin{table}[H]
   \centering
   \caption{Tempo de resposta por atividade, em segundos}
   \label{tab:response-time}

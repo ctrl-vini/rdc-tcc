@@ -20,7 +20,7 @@ Decorre dessa delimitação o que o trabalho não abrange. Não há aplicação 
 
 Os requisitos da plataforma foram derivados de duas fontes: o problema descrito no \autoref{chap:introduction}, em que o estudante precisa obter código funcional para a placa sem dominar previamente a programação do microcontrolador, e as limitações identificadas na solução de \citeonline{fruett2024}, discutidas na \autoref{sec:related-work}. Essas limitações são a dependência de serviço comercial em nuvem, o envio das interações a terceiros e as etapas manuais de carregamento da descrição do \textit{hardware}. Cada limitação foi convertida em um requisito da plataforma. O \autoref{qua:requirements} apresenta o conjunto resultante.
 
-\begin{quadro}[!htb]
+\begin{quadro}[H]
   \centering
   \caption{Requisitos funcionais e não funcionais da plataforma}
   \label{qua:requirements}
@@ -54,7 +54,7 @@ A arquitetura foi definida a partir desses requisitos e separa a plataforma em t
 
 Duas consequências dessa separação orientaram o projeto. Primeiramente, a montagem do \textit{prompt} fica inteiramente do lado do servidor, de modo que o estudante nunca manipula a descrição do \textit{hardware}. Essa escolha elimina a etapa manual de carregamento da descrição apontada no trabalho de \citeonline{fruett2024}. A cópia do código para a IDE continua a cargo do estudante, pois a gravação na placa pela plataforma está fora do escopo deste trabalho. Além disso, o modelo é acessado por uma interface bem definida, o que permite trocá-lo sem alterar a interface \textit{web} nem as regras da API, recurso utilizado no procedimento de avaliação descrito na \autoref{sec:method-evaluation}.
 
-\begin{figure}[!htb]
+\begin{figure}[H]
   \centering
   \caption{Arquitetura proposta para a plataforma}
   \label{fig:architecture}
@@ -121,7 +121,7 @@ Foram comparados dois modelos abertos de porte semelhante, distribuídos pelo Ol
 
 O conjunto de avaliação reúne dez atividades práticas de complexidade crescente, apresentadas no \autoref{qua:activities}, divididas igualmente entre as duas placas. As que dependem de recursos próprios do ESP32 ficaram com ele: a conexão WiFi, nas atividades A8 a A10, a geração de PWM, que no ESP32 usa funções próprias, alteradas entre versões do seu núcleo, na A2, e o barramento I2C em pinos configuráveis, na A6. As outras cinco foram executadas no Arduino Mega 2560. As atividades foram escolhidas para cobrir os recursos mais usados em disciplinas introdutórias (saídas digitais, entradas analógicas, comunicação com periféricos e conectividade de rede) e são descritas à plataforma no mesmo nível de detalhe em que um roteiro de laboratório as apresentaria ao estudante.
 
-\begin{quadro}[!htb]
+\begin{quadro}[H]
   \centering
   \caption{Atividades práticas utilizadas na avaliação}
   \label{qua:activities}
