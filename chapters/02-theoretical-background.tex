@@ -22,7 +22,68 @@ Duas características comuns às duas placas importam diretamente para a propost
 \section{Modelos de linguagem de grande porte}
 \label{sec:llm}
 
-Um modelo de linguagem de grande porte é uma rede neural treinada para prever o próximo elemento de uma sequência de texto a partir dos elementos anteriores. Esses modelos são construídos sobre a arquitetura \textit{Transformer}, proposta por \citeonline{vaswani2017}, cujo mecanismo de atenção permite que cada elemento da sequência seja processado levando em conta o contexto completo em que aparece. Treinados sobre grandes volumes de texto, modelos com bilhões de parâmetros passam a executar tarefas para as quais não foram explicitamente treinados, a partir apenas da descrição da tarefa no texto de entrada, propriedade demonstrada por \citeonline{brown2020}.
+Um modelo de linguagem de grande porte é um tipo de rede neural artificial. Redes neurais são compostas por camadas de unidades de processamento interligadas, cujas conexões têm pesos numéricos, chamados de parâmetros, ajustados durante o treinamento para que a rede produza a saída esperada para cada entrada; quando empilhadas em muitas camadas, constituem o que se denomina aprendizado profundo \cite{goodfellow2016}. Nos modelos de linguagem, a tarefa de treinamento é prever o próximo elemento de uma sequência de texto a partir dos anteriores. O texto é dividido em \textit{tokens}, unidades que correspondem a palavras, partes de palavras ou sinais de pontuação, e cada \textit{token} é convertido em um vetor numérico, chamado de \textit{embedding}, que a rede processa. Na geração, o modelo calcula a probabilidade de cada \textit{token} possível ocupar a posição seguinte, escolhe um deles, acrescenta-o à sequência e repete o processo até concluir a resposta, de modo que um texto, ou um código, é produzido um \textit{token} de cada vez.
+
+Esses modelos são construídos sobre a arquitetura \textit{Transformer}, proposta por \citeonline{vaswani2017} para a tradução automática e apresentada na \autoref{fig:transformer}. Seu componente central é o mecanismo de atenção: para cada \textit{token}, a rede calcula o quanto cada um dos demais \textit{tokens} da sequência é relevante para interpretá-lo e combina as representações de todos eles segundo esses pesos, de modo que cada elemento é processado levando em conta o contexto completo em que aparece. A atenção é calculada em várias instâncias paralelas, as cabeças de atenção, cada uma capaz de captar um tipo diferente de relação entre os \textit{tokens}, e é seguida por uma rede neural aplicada a cada posição; esse bloco se repete em várias camadas empilhadas. Como a atenção, por si só, não considera a ordem dos \textit{tokens}, uma codificação da posição de cada um é somada ao seu \textit{embedding} na entrada.
+
+\begin{figure}[H]
+  \centering
+  \caption{Arquitetura \textit{Transformer}}
+  \label{fig:transformer}
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      >={Stealth[length=1.6mm]},
+      node distance=0.22cm,
+      layer/.style={draw, rounded corners=2pt, minimum width=3.4cm, minimum height=0.5cm, align=center},
+      norm/.style={layer, minimum height=0.4cm},
+      plain/.style={align=center},
+      sum/.style={draw, circle, inner sep=0pt, minimum size=0.38cm},
+      stack/.style={draw, rounded corners=4pt, inner sep=0.18cm},
+    ]
+    % Encoder (left column)
+    \node[plain] (in) at (0,0) {Entradas};
+    \node[layer, above=0.3cm of in] (inemb) {\textit{Embedding} de entrada};
+    \node[sum, above=0.3cm of inemb] (insum) {$+$};
+    \node[plain, left=0.2cm of insum] (inpos) {Codificação\\posicional};
+    \node[layer, above=0.45cm of insum] (encatt) {Atenção multicabeça};
+    \node[norm, above=of encatt] (encn1) {Soma e normalização};
+    \node[layer, above=of encn1] (encff) {Rede direta};
+    \node[norm, above=of encff] (encn2) {Soma e normalização};
+    \node[stack, fit=(encatt)(encn2)] (encbox) {};
+    \node[plain, left=0.15cm of encbox] {Codificador\\($N\times$)};
+
+    % Decoder (right column)
+    \node[plain] (out) at (5.6,0) {Saídas (deslocadas\\uma posição à direita)};
+    \node[layer, above=0.3cm of out] (outemb) {\textit{Embedding} de saída};
+    \node[sum, above=0.3cm of outemb] (outsum) {$+$};
+    \node[plain, right=0.2cm of outsum] (outpos) {Codificação\\posicional};
+    \node[layer, above=0.45cm of outsum] (decatt1) {Atenção multicabeça\\mascarada};
+    \node[norm, above=of decatt1] (decn1) {Soma e normalização};
+    \node[layer, above=of decn1] (decatt2) {Atenção multicabeça};
+    \node[norm, above=of decatt2] (decn2) {Soma e normalização};
+    \node[layer, above=of decn2] (decff) {Rede direta};
+    \node[norm, above=of decff] (decn3) {Soma e normalização};
+    \node[stack, fit=(decatt1)(decn3)] (decbox) {};
+    \node[plain, right=0.15cm of decbox] {Decodificador\\($N\times$)};
+    \node[layer, above=0.45cm of decbox] (linear) {Linear};
+    \node[layer, above=of linear] (softmax) {\textit{Softmax}};
+    \node[plain, above=0.3cm of softmax] (probs) {Probabilidades do próximo \textit{token}};
+
+    % Data flow
+    \foreach \a/\b in {in/inemb, inemb/insum, insum/encatt, encatt/encn1, encn1/encff, encff/encn2,
+                       out/outemb, outemb/outsum, outsum/decatt1, decatt1/decn1, decn1/decatt2,
+                       decatt2/decn2, decn2/decff, decff/decn3, linear/softmax, softmax/probs}
+      \draw[->] (\a) -- (\b);
+    \draw[->] (inpos) -- (insum);
+    \draw[->] (outpos) -- (outsum);
+    \draw[->] (decn3.north) -- (linear.south);
+    % Encoder output feeds the decoder's second attention layer
+    \draw[->] (encn2.north) -- ++(0,0.35) -| ($(decatt2.west)+(-0.45,0)$) -- (decatt2.west);
+  \end{tikzpicture}
+  \fonte{adaptado de \citeonline{vaswani2017}.}
+\end{figure}
+
+Na proposta original, um codificador processa o texto de origem e um decodificador gera o texto de destino, consultando o codificador. Os modelos utilizados neste trabalho, o Llama 3 \cite{grattafiori2024} e o Qwen2.5-Coder \cite{hui2024}, empregam apenas a pilha do decodificador, cuja primeira camada de atenção é mascarada para que cada \textit{token} seja gerado considerando somente os anteriores. Por dispensar o processamento sequencial das redes recorrentes que a antecederam, a arquitetura permite treinar modelos com bilhões de parâmetros sobre grandes volumes de texto. Com essa escala, modelos com bilhões de parâmetros passam a executar tarefas para as quais não foram explicitamente treinados, a partir apenas da descrição da tarefa no texto de entrada, propriedade demonstrada por \citeonline{brown2020}.
 
 A geração de código é uma dessas tarefas. Como o código-fonte de repositórios públicos compõe parte dos dados de treinamento, os modelos aprendem a associar descrições em linguagem natural a trechos de código correspondentes. \citeonline{chen2021} avaliam modelos treinados com código e mostram que eles produzem funções corretas a partir de comentários descritivos, embora a taxa de acerto caia à medida que o problema se torna mais complexo e passa a depender de detalhes não expressos no enunciado. A mesma tendência aparece no domínio embarcado: \citeonline{babiuch2026}, ao comparar 27 modelos em cenários de ESP32 de complexidade crescente, observam queda de desempenho acompanhada de referências a bibliotecas inexistentes, e \citeonline{jabrw2026} registram variação equivalente entre seis modelos em tarefas de Arduino.
 
